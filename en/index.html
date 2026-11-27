@@ -323,6 +323,7 @@ main>section{position:relative}
 /* entrada dos blocos: sobe, nítido, sem desfoque */
 .revela{opacity:0;transform:translateY(42px);filter:blur(8px)}
 .revela.visto{opacity:1;transform:none;filter:none;transition:opacity .9s var(--sai),transform 1s var(--sai),filter .9s var(--sai)}
+@media(pointer:coarse),(max-width:760px){.revela{filter:none;transform:translateY(24px)}.revela.visto{transition:opacity .7s var(--sai),transform .8s var(--sai)}}
 /* títulos palavra por palavra */
 .pal{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
 .pal>span{display:inline-block}
@@ -362,9 +363,18 @@ main>section.varrida::before{animation:varreSecao 1.4s var(--varre) both}
 #guia .pulso{transform-box:fill-box;transform-origin:center;animation:pulsoGuia 2.2s ease-out infinite}
 @keyframes pulsoGuia{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
 #guia.compacto{width:30px;height:30px;margin:-15px 0 0 -15px}
+#pista{position:absolute;width:0;z-index:40;pointer-events:none;display:none}
+#pista.on{display:block}
+#pista #guia{position:sticky;top:45vh;left:auto;margin:0 0 0 -28px;transform:none}
+#pista #guia.compacto{margin:0 0 0 -15px}
+#pista #guia svg{filter:none}
+#pista #guia .anel{animation:giroGuia 9s linear infinite}
+#pista #guia .nucleo{transform:rotate(45deg)}
+@keyframes giroGuia{to{transform:rotate(360deg)}}
+@media(pointer:coarse){.rotulo.ativo .hachura{filter:none}}
 .btn.chegou{animation:chegou 1.4s ease-in-out infinite}
 @keyframes chegou{0%,100%{box-shadow:0 0 0 0 rgba(41,216,15,.55)}60%{box-shadow:0 0 0 16px rgba(41,216,15,0)}}
-@media(prefers-reduced-motion:reduce){#guia,#trilha{display:none!important}.hero-img .scan{display:none}}
+@media(prefers-reduced-motion:reduce){#guia,#trilha,#pista{display:none!important}.hero-img .scan{display:none}}
 /* parceria */
 .parceria{margin-top:28px;background:var(--marinho);color:var(--sobre-marinho);border-radius:6px;padding:clamp(24px,4vw,40px);display:grid;gap:22px}
 .parceria h3{color:#fff;font-size:1.6rem}
@@ -1010,7 +1020,8 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
   document.querySelectorAll('main>section').forEach((sec,k)=>{if(k)ioS.observe(sec)});
 
   // guia: ponto de laser com mira
-  const NS='http://www.w3.org/2000/svg';
+  // Em telas de toque e no celular, a mira usa "position:sticky": quem move é o próprio navegador,
+  // junto com a rolagem, sem depender de JavaScript a cada quadro (é isso que evita os travamentos).
   const g=document.createElement('div');g.id='guia';g.setAttribute('aria-hidden','true');
   g.innerHTML='<svg viewBox="-28 -28 56 56"><circle class="pulso" r="10" fill="none" stroke="#29D80F" stroke-width="1.5"/>'+
     '<g class="anel"><circle r="19" fill="rgba(7,15,34,.55)" stroke="#3FB5E0" stroke-width="1.3" stroke-dasharray="9 5"/>'+
@@ -1018,54 +1029,88 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
     '<rect class="nucleo" x="-5.5" y="-5.5" width="11" height="11" fill="#29D80F" stroke="#E8FFE0" stroke-width="1"/></svg>';
   document.body.appendChild(g);
   const anel=g.querySelector('.anel'),nucleo=g.querySelector('.nucleo');
+  const pista=document.createElement('div');pista.id='pista';pista.setAttribute('aria-hidden','true');document.body.appendChild(pista);
   const trilha=document.createElement('div');trilha.id='trilha';trilha.setAttribute('aria-hidden','true');trilha.innerHTML='<i></i>';document.body.appendChild(trilha);
   const fill=trilha.querySelector('i');
   const destino=document.querySelector('#contato .btn');
-  let P=[],gx=0,compacto=false,nos=[];
+  const toque=matchMedia('(pointer:coarse)');
+  const fundos=[...document.querySelectorAll('.offshore>img,.contato>img')];
+  let P=[],gx=0,compacto=false,nativo=false,nos=[],topoB=70,docH=0,vhM=innerHeight;
+  let ultAtivo=null,ultChegou=null,ultOk=-1;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   function mede(){
     const marcas=[...document.querySelectorAll('main>section')].map(sec=>sec.querySelector('.rotulo')).filter(Boolean);
-    const base=document.querySelector('main .rotulo').getBoundingClientRect().left;
-    compacto=base<64;g.classList.toggle('compacto',compacto);
-    gx=compacto?innerWidth-13:base-36;
+    if(!marcas.length)return;
+    const larg=document.documentElement.clientWidth;
+    const base=marcas[0].getBoundingClientRect().left;
+    compacto=base<64;nativo=compacto||toque.matches;
+    g.classList.toggle('compacto',compacto);
+    gx=compacto?larg-18:base-36;
     P=marcas.map(m=>{const b=m.getBoundingClientRect();return{y:b.top+scrollY+b.height/2,x:gx,el:m}});
-    if(destino){const b=destino.getBoundingClientRect();P.push({y:b.top+scrollY+b.height/2,x:compacto?gx:b.left-30,el:destino,fim:true})}
+    if(destino){const b=destino.getBoundingClientRect();P.push({y:b.top+scrollY+b.height/2,x:(compacto||nativo)?gx:b.left-30,el:destino,fim:true})}
     P.sort((a,b)=>a.y-b.y);
-    trilha.style.left=(gx-1)+'px';trilha.style.top=P[0].y+'px';trilha.style.height=(P[P.length-1].y-P[0].y)+'px';
-    nos.forEach(n=>n.remove());nos=P.slice(1,-1).map(p=>{const n=document.createElement('b');n.style.top=(p.y-P[0].y)+'px';trilha.appendChild(n);return n});
-    trilha.classList.toggle('on',!compacto);
+    const first=P[0],last=P[P.length-1];
+    topoB=(document.querySelector('.topo').getBoundingClientRect().bottom||70)+30;
+    docH=document.documentElement.scrollHeight;vhM=innerHeight;
+    trilha.style.left=(gx-1)+'px';trilha.style.top=first.y+'px';trilha.style.height=(last.y-first.y)+'px';
+    nos.forEach(n=>n.remove());nos=P.slice(1,-1).map(p=>{const n=document.createElement('b');n.style.top=(p.y-first.y)+'px';trilha.appendChild(n);return n});
+    trilha.classList.toggle('on',!compacto);ultOk=-1;
+    const meia=compacto?15:28;
+    if(nativo){
+      pista.style.left=gx+'px';pista.style.top=(first.y-meia)+'px';pista.style.height=(last.y-first.y+2*meia)+'px';
+      if(g.parentNode!==pista)pista.appendChild(g);
+      pista.classList.add('on');g.style.transform='';nucleo.style.transform='';anel.style.transform='';
+      fundos.forEach(im=>im.style.transform='');
+    }else{
+      if(g.parentNode!==document.body)document.body.appendChild(g);
+      pista.classList.remove('on');
+    }
+    g.classList.add('on');
   }
   let pedido=0;
   function tick(){
     pedido=0;if(!P.length)return;
-    g.classList.add('on');
-    const vh=innerHeight,first=P[0],last=P[P.length-1];
-    let F=scrollY+Math.min(vh*.45,first.y);
-    const resta=document.documentElement.scrollHeight-(scrollY+vh),k=Math.max(0,Math.min(1,1-resta/600));
-    if(last.y>F)F+=(last.y-F)*k;
-    let x,y,rot=0,i=0,e=0;
-    if(F<=first.y){x=first.x;y=first.y}
-    else if(F>=last.y){x=last.x;y=last.y;i=P.length-1}
-    else{for(i=0;i<P.length-1;i++)if(F>=P[i].y&&F<P[i+1].y)break;
-      const a=P[i],b=P[i+1];e=ease((F-a.y)/(b.y-a.y));x=a.x+(b.x-a.x)*e;y=a.y+(b.y-a.y)*e;rot=e*90}
-    const topo=(document.querySelector('.topo').getBoundingClientRect().bottom||70)+30,base=vh-70;
-    let yv=Math.min(Math.max(y-scrollY,topo),base);y=Math.min(Math.max(yv+scrollY,first.y),last.y);yv=y-scrollY;
-    g.style.transform='translate('+x+'px,'+yv+'px)';
-    nucleo.style.transform='rotate('+(45+rot)+'deg)';
-    anel.style.transform='rotate('+(scrollY*.35)+'deg)';
-    fill.style.height=Math.max(0,y-first.y)+'px';
-    nos.forEach((n,k)=>n.classList.toggle('ok',y>=P[k+1].y-1));
+    const vh=nativo?vhM:innerHeight,first=P[0],last=P[P.length-1],sy=scrollY;
+    let y,i=0,e=0;
+    if(nativo){
+      // a mira para em 45% da tela (sticky); aqui só calculamos onde ela está para acender a trilha
+      y=Math.min(Math.max(sy+vh*.45+(compacto?15:28),first.y),last.y);
+      for(i=0;i<P.length-1;i++)if(y<P[i+1].y)break;
+      if(i<P.length-1)e=(y-P[i].y)/(P[i+1].y-P[i].y);
+    }else{
+      let F=sy+Math.min(vh*.45,first.y);
+      const resta=docH-(sy+vh),k=Math.max(0,Math.min(1,1-resta/600));
+      if(last.y>F)F+=(last.y-F)*k;
+      let x,rot=0;
+      if(F<=first.y){x=first.x;y=first.y}
+      else if(F>=last.y){x=last.x;y=last.y;i=P.length-1}
+      else{for(i=0;i<P.length-1;i++)if(F>=P[i].y&&F<P[i+1].y)break;
+        const a=P[i],b=P[i+1];e=ease((F-a.y)/(b.y-a.y));x=a.x+(b.x-a.x)*e;y=a.y+(b.y-a.y)*e;rot=e*90}
+      let yv=Math.min(Math.max(y-sy,topoB),vh-70);y=Math.min(Math.max(yv+sy,first.y),last.y);yv=y-sy;
+      g.style.transform='translate3d('+x+'px,'+yv+'px,0)';
+      nucleo.style.transform='rotate('+(45+rot)+'deg)';
+      anel.style.transform='rotate('+(sy*.35)+'deg)';
+      // parallax suave nas fotos de fundo (só com mouse)
+      fundos.forEach(im=>{const b=im.parentElement.getBoundingClientRect();if(b.bottom>0&&b.top<vh)im.style.transform='translate3d(0,'+((b.top+b.height/2-vh/2)*-.12)+'px,0)'});
+    }
+    if(!compacto)fill.style.height=Math.max(0,y-first.y)+'px';
+    let ok=0;for(let k=1;k<P.length-1;k++)if(y>=P[k].y-1)ok=k;
+    if(ok!==ultOk){nos.forEach((n,k)=>n.classList.toggle('ok',k<ok));ultOk=ok}
     const ativo=e<.12?P[i]:e>.88?P[i+1]:null;
-    P.forEach(p=>{if(!p.fim)p.el.classList.toggle('ativo',p===ativo)});
-    if(destino)destino.classList.toggle('chegou',Math.abs(y-last.y)<4);
-    // parallax suave nas fotos de fundo
-    document.querySelectorAll('.offshore>img,.contato>img').forEach(im=>{const b=im.parentElement.getBoundingClientRect();if(b.bottom>0&&b.top<vh)im.style.transform='translateY('+((b.top+b.height/2-vh/2)*-.12)+'px)'});
+    if(ativo!==ultAtivo){if(ultAtivo&&!ultAtivo.fim)ultAtivo.el.classList.remove('ativo');if(ativo&&!ativo.fim)ativo.el.classList.add('ativo');ultAtivo=ativo}
+    const chegou=Math.abs(y-last.y)<4;
+    if(destino&&chegou!==ultChegou){destino.classList.toggle('chegou',chegou);ultChegou=chegou}
   }
   const pede=()=>{if(!pedido)pedido=requestAnimationFrame(tick)};
   const remede=()=>{mede();pede()};
-  addEventListener('scroll',pede,{passive:true});addEventListener('resize',remede);
-  new ResizeObserver(remede).observe(document.body);
-  document.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',remede,{once:true})});
+  let espera=0;const agenda=()=>{clearTimeout(espera);espera=setTimeout(remede,150)};
+  // no celular a barra do navegador muda a altura da tela ao rolar: só remedimos quando a largura muda
+  let lw=innerWidth,lh=0;
+  addEventListener('scroll',pede,{passive:true});
+  addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;agenda()}else pede()});
+  new ResizeObserver(()=>{const hh=document.body.offsetHeight;if(Math.abs(hh-lh)>2){lh=hh;agenda()}}).observe(document.body);
+  document.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',agenda,{once:true})});
+  if(toque.addEventListener)toque.addEventListener('change',remede);
   remede();
 })();
 
