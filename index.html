@@ -260,9 +260,9 @@ dialog form{text-align:right;margin-bottom:8px}
 .aceite input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--azul)}
 
 /* clientes */
-.clientes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--linha);background:var(--papel)}
-.clientes>div{padding:30px 26px;display:grid;gap:6px;align-content:start}
-.clientes>div+div{border-left:1px solid var(--linha)}
+.clientes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--linha);background:var(--linha)}
+.clientes>div{padding:30px 26px;display:grid;gap:6px;align-content:start;background:var(--papel)}
+.clientes .cli-parc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
 .clientes small{font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cinza)}
 .clientes strong{font:800 1.7rem var(--display);color:var(--tinta);line-height:1.1}
 .clientes span{color:var(--azul);font-weight:600}
@@ -275,8 +275,8 @@ dialog form{text-align:right;margin-bottom:8px}
 .clientes .cli-parc strong a:hover{color:var(--verde)}
 .cli-parc p{color:#E3EBFD;font-size:.95rem;margin-top:4px}
 .cli-parc p a{color:#fff;font-weight:600}
-@media(max-width:1000px) and (min-width:761px){.clientes{grid-template-columns:1fr 1fr}.clientes .cli-parc{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--linha)}}
-@media(max-width:760px){.clientes{grid-template-columns:1fr}.clientes>div+div{border-left:0;border-top:1px solid var(--linha)}}
+@media(max-width:1000px){.clientes{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.clientes{grid-template-columns:1fr}.clientes>div{padding:24px 22px}}
 
 /* contato */
 .contato{position:relative;overflow:hidden;background:var(--marinho);color:#fff}
@@ -462,6 +462,10 @@ a.rt:hover{color:var(--azul-escuro)}
 @media(max-width:860px){.rt-cab{grid-template-columns:1fr;align-items:start}.rt-ponte{grid-template-columns:1fr}.rt-elo{position:relative;left:auto;top:auto;margin:-34px auto;transform:rotate(90deg)}.rt-base{grid-template-columns:1fr}.rt-base .btn{justify-self:start}}
 @media(max-width:560px){.rt-num{grid-template-columns:1fr;gap:18px}.rt-num>div{padding:0;border-left:0}}
 .galeria.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.galeria.g3 figure:first-child{grid-row:span 2}
+.galeria.g3 figure:first-child img{aspect-ratio:auto}
+.galeria.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.projetos-cont{padding-top:clamp(8px,2vw,24px)}
 @media(max-width:760px){.galeria.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -519,15 +523,6 @@ a.rt:hover{color:var(--azul-escuro)}
       <p class="destaque">Decisões baseadas em dados reais, não em suposições.</p>
     </div>
     <img width="1153" height="463" src="img/nuvem-b.jpg" alt="Nuvem de pontos completa de uma unidade industrial" loading="lazy" decoding="async">
-  </div>
-</section>
-
-<section class="offshore">
-  <img width="1440" height="960" src="img/offshore.jpg" alt="" loading="lazy" decoding="async">
-  <div class="wrap">
-    <div class="rotulo"><span class="hachura"></span>O cenário offshore</div>
-    <h2>Onde a margem para erro é zero.</h2>
-    <p>Nossa Modelagem 3D de precisão domina a complexidade de projetos de Tubulação Industrial e elimina interferências, garantindo a execução dentro do custo e do prazo.</p>
   </div>
 </section>
 
@@ -617,7 +612,7 @@ a.rt:hover{color:var(--azul-escuro)}
         <li><div><b>Rotação horizontal</b><span>Simultaneamente, todo o corpo do scanner gira 360° em seu eixo, garantindo a cobertura completa de todo o ambiente ao redor.</span></div></li>
         <li><div><b>Cálculo de pontos</b><span>Para cada um dos milhões de pulsos de laser, o sensor mede a distância com exatidão. O resultado é uma “nuvem de pontos”, onde cada ponto possui coordenadas X, Y e Z precisas.</span></div></li>
       </ol>
-      <div class="resultado"><b>Resultado</b><p>Uma reconstrução 3D fiel e completa do ambiente, pronta para ser transformada em inteligência para o seu projeto.</p></div>
+      <div class="resultado"><b>Resultado</b><p>Uma reconstrução 3D fidedigna e completa do ambiente, o “as built”, pronta para ser transformada em um modelo ortogonal para a fabricação do seu projeto.</p></div>
     </div>
     <div class="mosaico">
       <img width="879" height="578" src="img/tec-b.jpg" alt="Modelo 3D de linhas de tubulação codificadas por cor" loading="lazy" decoding="async">
@@ -659,10 +654,10 @@ a.rt:hover{color:var(--azul-escuro)}
     </div>
     <ol class="fluxo">
       <li><p>Escaneamento 3D e Captura da Realidade</p><b>1</b></li>
-      <li><p>Processamento e Criação da Nuvem de Pontos</p><b>2</b></li>
-      <li><p>Modelagem 3D Inteligente</p><b>3</b></li>
+      <li><p>Processamento da Nuvem de Pontos e União das Cenas</p><b>2</b></li>
+      <li><p>Montagem 3D Ortogonal</p><b>3</b></li>
       <li><p>Simulação de Montagem e Verificação de Interferências</p><b>4</b></li>
-      <li><p>Extração de Isométricos e Spools para Fabricação</p><b>5</b></li>
+      <li><p>Extração dos Desenhos Isométricos, de Estrutura Metálica e Detalhamento para Fabricação</p><b>5</b></li>
     </ol>
   </div>
 </section>
@@ -677,7 +672,7 @@ a.rt:hover{color:var(--azul-escuro)}
     <article class="proj">
       <div class="proj-cab">
         <div><span class="tag">Destaque</span><h3 style="font-size:1.9rem">Projeto em 25 dias</h3></div>
-        <p>Neste projeto desafiador, utilizamos a nuvem de pontos para projetar uma linha de tubulação, desviando de todas as interferências existentes. O resultado foi um ciclo completo, do design à montagem, concluído em apenas 25 dias.</p>
+        <p>Neste projeto desafiador, utilizamos a nuvem de pontos para projetar uma linha de tubulação a fim de melhorar o arranjo do manifold de válvulas, conforme orientação da plataforma, aprimorando as condições de operação, uma preocupação do corpo técnico. Manter esse alinhamento com o cliente garante um atendimento melhor. A equipe de bordo também participou, elaborando croquis dos trechos que não tinham nuvem de pontos. Foi um trabalho conjunto que contribuiu para um resultado positivo.</p>
       </div>
       <div class="galeria">
         <figure><button><img width="870" height="615" src="img/p25-modelo.jpg" alt="Modelo 3D da linha de tubulação em amarelo sobre a nuvem de pontos" loading="lazy" decoding="async"></button><figcaption>Modelo 3D</figcaption></figure>
@@ -709,6 +704,20 @@ a.rt:hover{color:var(--azul-escuro)}
         <figure><button><img width="831" height="651" src="img/rev-c.jpg" alt="Vista de elevação do modelo sobre a nuvem de pontos" loading="lazy" decoding="async"></button></figure>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="offshore">
+  <img width="1440" height="960" src="img/offshore.jpg" alt="" loading="lazy" decoding="async">
+  <div class="wrap">
+    <div class="rotulo"><span class="hachura"></span>O cenário offshore</div>
+    <h2>Onde a margem para erro é zero.</h2>
+    <p>Nossa Modelagem 3D de precisão domina a complexidade de projetos de Tubulação Industrial e elimina interferências, garantindo a execução dentro do custo e do prazo.</p>
+  </div>
+</section>
+
+<section class="faixa nevoa projetos-cont" aria-label="Mais projetos realizados">
+  <div class="wrap">
 
     <article class="proj">
       <div class="proj-cab">
@@ -727,7 +736,7 @@ a.rt:hover{color:var(--azul-escuro)}
       <div class="proj-cab">
         <div><span class="tag">Projeto novo · Cellar Deck · P08</span><h3>Linha nova no teto do Cellar Deck</h3>
           <ul class="specs"><li>DN 6" XXS</li><li>Flanges CL-1500</li><li>Autodesk Plant 3D</li></ul></div>
-        <p>Esta linha não existia no teto do Cellar Deck. Trata-se de um projeto novo de tubo DN 6" XXS com flanges CL-1500, projetado com o auxílio da nuvem de pontos para evitar interferências; dela extraímos até a rotação do parafuso do flange. Também foi elaborada a análise de flexibilidade, e todos os suportes seguiram a orientação dessa análise.</p>
+        <p>Esta linha não existia na nuvem de pontos. Trata-se de um projeto novo no teto do Cellar Deck, de tubo DN 6" XXS com flanges CL-1500, projetado com o auxílio da nuvem de pontos para evitar interferências; dela extraímos até a rotação do parafuso do flange. Também foi elaborada a análise de flexibilidade, e todos os suportes seguiram a orientação dessa análise. O projeto foi desenvolvido no ambiente do Autodesk Plant 3D.</p>
       </div>
       <div class="galeria g3">
         <figure><button><img width="610" height="418" src="img/n75.jpg" alt="Fotos dos spools da linha instalados no Cellar Deck" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Spools 1 a 6</figcaption></figure>
@@ -735,7 +744,29 @@ a.rt:hover{color:var(--azul-escuro)}
         <figure><button><img width="481" height="363" src="img/cd-campo5.jpg" alt="Trecho vertical da linha descendo pela lateral da plataforma, sobre o mar" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
         <figure><button><img width="268" height="201" src="img/cd-campo1.jpg" alt="Curva da linha nova sobre a grade do Cellar Deck" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
         <figure><button><img width="435" height="326" src="img/cd-campo3.jpg" alt="Flange CL-1500 e curva da linha durante a montagem, sustentada por talha" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montagem</figcaption></figure>
-        <figure><button><img width="434" height="325" src="img/cd-campo4.jpg" alt="Spool com flange e curva apoiado durante a montagem" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montagem</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-cab">
+        <div><span class="tag">Projeto novo</span><h3>Trecho flangeado: do modelo 3D à montagem</h3></div>
+        <p>O trecho foi modelado sobre a nuvem de pontos, com válvulas, flanges e suportes, e montado em campo conforme o modelo 3D.</p>
+      </div>
+      <div class="galeria duas">
+        <figure><button><img width="743" height="733" src="img/flange-modelo.jpg" alt="Modelo 3D do trecho com válvulas e flanges sobre a nuvem de pontos" loading="lazy" decoding="async"></button><figcaption>Modelo 3D</figcaption></figure>
+        <figure><button><img width="434" height="325" src="img/cd-campo4.jpg" alt="O mesmo trecho com flange e curva montado em campo" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-cab">
+        <div><span class="tag">Instalação em campo</span><h3>Furo em linha de 16" sobre o mar</h3></div>
+        <p>Nosso processo de modelagem 3D garante confiabilidade na montagem das tubulações em campo.</p>
+      </div>
+      <div class="galeria alto">
+        <figure><button><img width="601" height="800" src="img/furo1.jpg" alt="Equipamento içado sobre o mar durante a instalação" loading="lazy" decoding="async"></button></figure>
+        <figure><button><img width="601" height="800" src="img/furo2.jpg" alt="Linha de 16 polegadas sobre o mar" loading="lazy" decoding="async"></button></figure>
+        <figure><button><img width="601" height="800" src="img/furo3.jpg" alt="Montagem em campo sobre o mar" loading="lazy" decoding="async"></button></figure>
       </div>
     </article>
 
@@ -747,8 +778,9 @@ a.rt:hover{color:var(--azul-escuro)}
       </div>
       <div class="galeria">
         <figure><button><img width="640" height="569" src="img/s79.jpg" alt="Modelo dos suportes na perna da plataforma" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="892" height="519" src="img/s80.jpg" alt="Nuvem de pontos colorida com estrutura modelada" loading="lazy" decoding="async"></button></figure>
+        <figure><button><img width="634" height="617" src="img/s-pernas1.jpg" alt="Suportes e tubulação modelados junto à perna da plataforma, sobre a nuvem de pontos" loading="lazy" decoding="async"></button></figure>
         <figure><button><img width="755" height="551" src="img/s84.jpg" alt="Plataforma metálica modelada no Advance Steel" loading="lazy" decoding="async"></button></figure>
+        <figure><button><img width="625" height="698" src="img/s-pernas2.jpg" alt="Vista da estrutura metálica modelada ao lado da perna da plataforma" loading="lazy" decoding="async"></button></figure>
       </div>
     </article>
 
@@ -764,17 +796,6 @@ a.rt:hover{color:var(--azul-escuro)}
       </div>
     </article>
 
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Etapa 3 · Instalação em campo</span><h3>Furo em linha de 16" sobre o mar</h3></div>
-        <p>Nosso processo de modelagem 3D garante confiabilidade na montagem das tubulações em campo.</p>
-      </div>
-      <div class="galeria alto">
-        <figure><button><img width="601" height="800" src="img/furo1.jpg" alt="Equipamento içado sobre o mar durante a instalação" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="601" height="800" src="img/furo2.jpg" alt="Linha de 16 polegadas sobre o mar" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="601" height="800" src="img/furo3.jpg" alt="Montagem em campo sobre o mar" loading="lazy" decoding="async"></button></figure>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -787,6 +808,8 @@ a.rt:hover{color:var(--azul-escuro)}
     <div class="clientes">
       <div><small>Cliente</small><strong>Trident Energy</strong></div>
       <div><small>Cliente</small><strong>STEP Oil &amp; Gas</strong></div>
+      <div><small>Cliente</small><strong>Avantis</strong></div>
+      <div><small>Cliente</small><strong>STX Energia</strong></div>
       <div class="cli-parc"><small>Parceiro de fabricação</small><strong><a href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco <span aria-hidden="true">↗</span></a></strong><p>Do escaneamento à peça fabricada. <a href="#railteco">Conheça a parceria →</a></p></div>
     </div>
   </div>
@@ -1329,14 +1352,14 @@ FATOS DA EMPRESA
 - Equipamento: Laser Scanner FARO.
 - Benefícios: Alta Precisão (cada arranjo projetado se encaixa perfeitamente na montagem, sem ajustes em campo); Redução de Custos (evitar um único erro de fabricação ou uma hora de retrabalho na montagem paga todo o investimento no escaneamento); Segurança Operacional (captura dados de áreas de difícil acesso ou perigosas sem expor técnicos a riscos).
 - Como o scanner funciona: 1) emite um feixe de laser seguro; 2) um espelho interno de alta velocidade varre o plano vertical; 3) o corpo do scanner gira 360°; 4) para cada um dos milhões de pulsos mede a distância, gerando a nuvem de pontos, em que cada ponto tem coordenadas X, Y e Z.
-- Fluxo do processo: 1 Escaneamento 3D e Captura da Realidade; 2 Processamento e Criação da Nuvem de Pontos; 3 Modelagem 3D Inteligente; 4 Simulação de Montagem e Verificação de Interferências; 5 Extração de Isométricos e Spools para Fabricação.
+- Fluxo do processo: 1 Escaneamento 3D e Captura da Realidade; 2 Processamento da Nuvem de Pontos e União das Cenas; 3 Montagem 3D Ortogonal; 4 Simulação de Montagem e Verificação de Interferências; 5 Extração dos Desenhos Isométricos, de Estrutura Metálica e Detalhamento para Fabricação.
 - Simulação de montagem: a nova tubulação é modelada sobre a nuvem de pontos e verificada contra tudo o que já existe na planta; as interferências são resolvidas no computador antes da fabricação, e só então saem os isométricos e spools. O site tem um simulador interativo que mostra isso.
-- Prazo de execução: depende do tamanho da área e do escopo. Referência real: no "Projeto em 25 dias", o ciclo completo, do design à montagem, levou 25 dias. O prazo de cada caso vem na cotação.
+- Prazo de execução: depende do tamanho da área e do escopo. Referência real: o "Projeto em 25 dias", que reorganizou o arranjo do manifold de válvulas de uma plataforma, foi realizado em 25 dias. O prazo de cada caso vem na cotação.
 - Escaneamento em fábrica: além de plataformas e plantas, o escaneamento também pode ser feito no pipe shop (fábrica).
-- Etapas de entrega: Etapa 1 Modelagem 3D (novos sistemas de tubulação modelados sobre a nuvem de pontos, usando o levantamento As-Built para resolver interferências antes da fabricação); Etapa 2 Documentação Técnica (isométricos de fabricação, esquemas de montagem para a equipe de campo, desenho de estruturas); Etapa 3 Instalação em Campo.
-- Projetos: "Projeto em 25 dias" (linha projetada sobre a nuvem de pontos, do design à montagem em 25 dias). Linha modelada sobre a nuvem e montada em campo no mesmo traçado. Modernização de sistema com suportes e reforço estrutural sob o piso, montada com zero interferências. Linha nova no teto do Cellar Deck da P08, tubo DN 6" XXS, flanges CL-1500, com análise de flexibilidade, feita no Autodesk Plant 3D. Suportes de dutos na perna da plataforma BB/BE, modelados no Autodesk Advance Steel. Furo em linha de 16" sobre o mar.
+- Etapas de entrega: Etapa 1 Modelagem 3D (novos sistemas de tubulação modelados sobre a nuvem de pontos, usando o levantamento As-Built para resolver interferências antes da fabricação); Etapa 2 Documentação Técnica (isométricos de fabricação, esquemas de montagem para a equipe de campo, desenho de estruturas) Depois vem a montagem em campo, conforme o modelo.
+- Projetos: "Projeto em 25 dias" (linha de tubulação projetada sobre a nuvem de pontos para melhorar o arranjo do manifold de válvulas, conforme orientação da plataforma; a equipe de bordo ajudou com croquis dos trechos sem nuvem de pontos). Linha modelada sobre a nuvem e montada em campo no mesmo traçado. Modernização de sistema com suportes e reforço estrutural sob o piso, montada com zero interferências. Linha nova no teto do Cellar Deck da P08, tubo DN 6" XXS, flanges CL-1500, com análise de flexibilidade, feita no Autodesk Plant 3D. Suportes de dutos na perna da plataforma BB/BE, modelados no Autodesk Advance Steel. Furo em linha de 16" sobre o mar. Trecho com válvulas e flanges modelado sobre a nuvem de pontos e montado em campo conforme o modelo.
 - Softwares citados: Autodesk Plant 3D (tubulação) e Autodesk Advance Steel (estrutura metálica). Nuvem de pontos em formato RCP.
-- Clientes: Trident Energy e STEP Oil & Gas.
+- Clientes: Trident Energy, STEP Oil & Gas, Avantis e STX Energia.
 - Parceria: ALT Railteco (site https://altrailteco.com/), metalúrgica com mais de 25 anos, fábrica de 11 mil m² em Paraíba do Sul (RJ), atende óleo e gás, metroferroviário e ferroviário. A Arranjo faz o levantamento de campo com Scanner a Laser e a documentação técnica; a ALT Railteco fabrica peças para Drilling e Integridade / caldeiraria, como spools de tubulação e estruturas metálicas. Uma empresa completa a outra.
 - Cotação: pelo formulário "Solicite uma cotação" do site, com nome, empresa, e-mail, serviço, local, tamanho aproximado, prazo desejado e descrição. O pedido segue por e-mail para a equipe.
 - Contato: Macaé Trade Center, salas 108 e 109, R. Abílio Moreira de Miranda, 45, Imbetiba, Macaé-RJ, 27915-250. E-mail contato@arranjoconsultoria.com.br. Telefone 22 9908-5096.`;
@@ -1344,7 +1367,7 @@ const CONTATO='Fale com a nossa equipe pelo e-mail contato@arranjoconsultoria.co
 const COT=/pre[cç]o|valor|cust|or[cç]amento|cota[cç]|proposta|prazo|quanto tempo|demora|execu[cç]/i;
 const LOCAL=[
  [/pipe ?shop|f[aá]brica/,'Sim. Além de plataformas e plantas industriais, o escaneamento também pode ser feito no pipe shop (fábrica). Para avaliar o seu caso, use o formulário de cotação.'],
- [/prazo|quanto tempo|demora|execu[cç]/,'O prazo depende do tamanho da área e do escopo (escaneamento, modelagem e documentação). Como referência, no Projeto em 25 dias o ciclo completo, do design à montagem, levou 25 dias. O prazo do seu caso vem na cotação.'],
+ [/prazo|quanto tempo|demora|execu[cç]/,'O prazo depende do tamanho da área e do escopo (escaneamento, modelagem e documentação). Como referência, o Projeto em 25 dias foi realizado em 25 dias. O prazo do seu caso vem na cotação.'],
  [/pre[cç]o|valor|cust|or[cç]amento|cota[cç]|proposta/,'Cada cotação é feita para o escopo da sua planta. Preencha o formulário de cotação com os dados essenciais e a equipe da Arranjo retorna com a proposta.'],
  [/simula/,'Na simulação de montagem, a nova tubulação é modelada sobre a nuvem de pontos e verificada contra tudo o que já existe. As interferências são resolvidas no computador, antes da fabricação, e só então saem os isométricos e spools. Você pode experimentar isso no simulador aqui do site.'],
  [/railteco|parceir/,'A Arranjo tem parceria com a ALT Railteco. A Arranjo faz o levantamento de campo com Scanner a Laser e a documentação técnica, e a ALT Railteco fabrica peças para Drilling e Integridade, como spools de tubulação e estruturas metálicas.'],
@@ -1353,11 +1376,11 @@ const LOCAL=[
  [/nuvem|pontos/,'A nuvem de pontos é o resultado do escaneamento: milhões de pontos de medição, cada um com coordenadas X, Y e Z precisas, que juntos formam uma reconstrução 3D fiel do ambiente na condição "as-is" (como está).'],
  [/g[eê]meo|digital|as-?is/,'O Gêmeo Digital é uma réplica virtual exata da sua instalação, rica em dados, criada a partir do Escaneamento 3D a Laser. Ele serve de base para todo o planejamento e projeto.'],
  [/funciona|laser|scanner|faro|tecnologia/,'Usamos Laser Scanner FARO. Ele emite um feixe de laser seguro, um espelho interno varre o plano vertical e o corpo gira 360°. Para cada pulso o sensor mede a distância, formando a nuvem de pontos.'],
- [/processo|etapa|fluxo|passo/,'O fluxo tem 5 passos: 1) Escaneamento 3D e Captura da Realidade; 2) Processamento e Criação da Nuvem de Pontos; 3) Modelagem 3D Inteligente; 4) Simulação de Montagem e Verificação de Interferências; 5) Extração de Isométricos e Spools para Fabricação.'],
+ [/processo|etapa|fluxo|passo/,'O fluxo tem 5 passos: 1) Escaneamento 3D e Captura da Realidade; 2) Processamento da Nuvem de Pontos e União das Cenas; 3) Montagem 3D Ortogonal; 4) Simulação de Montagem e Verificação de Interferências; 5) Extração dos Desenhos Isométricos, de Estrutura Metálica e Detalhamento para Fabricação.'],
  [/software|programa|autodesk|plant|steel/,'Nos projetos do portfólio usamos Autodesk Plant 3D para tubulação e Autodesk Advance Steel para estrutura metálica, sempre sobre a nuvem de pontos.'],
- [/cliente|quem atende/,'Entre os nossos clientes estão a Trident Energy e a STEP Oil & Gas. Também temos parceria com a ALT Railteco, que fabrica spools e estruturas metálicas.'],
+ [/cliente|quem atende/,'Entre os nossos clientes estão Trident Energy, STEP Oil & Gas, Avantis e STX Energia. Também temos parceria com a ALT Railteco, que fabrica spools e estruturas metálicas.'],
  [/benef|vantag|por que|economia|custo|seguran/,'São três ganhos principais: Alta Precisão (o arranjo projetado se encaixa na montagem, sem ajustes em campo), Redução de Custos (evitar um único erro de fabricação já paga o escaneamento) e Segurança Operacional (dados de áreas perigosas sem expor técnicos).'],
- [/projeto|25 dias|case|exemplo|offshore|plataforma/,'Um destaque é o Projeto em 25 dias: uma linha de tubulação projetada sobre a nuvem de pontos, do design à montagem em apenas 25 dias. Também fizemos modernizações com zero interferências, uma linha nova DN 6" XXS no Cellar Deck da P08 e um furo em linha de 16" sobre o mar. As imagens estão na seção Projetos.'],
+ [/projeto|25 dias|case|exemplo|offshore|plataforma/,'Um destaque é o Projeto em 25 dias: uma linha de tubulação projetada sobre a nuvem de pontos para melhorar o arranjo do manifold de válvulas de uma plataforma. Também fizemos modernizações com zero interferências, uma linha nova DN 6" XXS no Cellar Deck da P08 e um furo em linha de 16" sobre o mar. As imagens estão na seção Projetos.'],
  [/document|isom[eé]tric|spool|desenho/,'Entregamos isométricos de fabricação gerados a partir do modelo 3D validado, esquemas de montagem para orientar a equipe de campo e desenhos de estruturas.']
 ];
 const local=q=>{q=q.toLowerCase();for(const[r,t]of LOCAL)if(r.test(q))return t;return 'Posso explicar o escaneamento 3D a laser, a simulação de montagem, prazos, os projetos realizados e como pedir uma cotação. Sobre o que você quer saber?'};

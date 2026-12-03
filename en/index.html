@@ -260,9 +260,9 @@ dialog form{text-align:right;margin-bottom:8px}
 .aceite input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--azul)}
 
 /* clientes */
-.clientes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--linha);background:var(--papel)}
-.clientes>div{padding:30px 26px;display:grid;gap:6px;align-content:start}
-.clientes>div+div{border-left:1px solid var(--linha)}
+.clientes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--linha);background:var(--linha)}
+.clientes>div{padding:30px 26px;display:grid;gap:6px;align-content:start;background:var(--papel)}
+.clientes .cli-parc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
 .clientes small{font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cinza)}
 .clientes strong{font:800 1.7rem var(--display);color:var(--tinta);line-height:1.1}
 .clientes span{color:var(--azul);font-weight:600}
@@ -275,8 +275,8 @@ dialog form{text-align:right;margin-bottom:8px}
 .clientes .cli-parc strong a:hover{color:var(--verde)}
 .cli-parc p{color:#E3EBFD;font-size:.95rem;margin-top:4px}
 .cli-parc p a{color:#fff;font-weight:600}
-@media(max-width:1000px) and (min-width:761px){.clientes{grid-template-columns:1fr 1fr}.clientes .cli-parc{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--linha)}}
-@media(max-width:760px){.clientes{grid-template-columns:1fr}.clientes>div+div{border-left:0;border-top:1px solid var(--linha)}}
+@media(max-width:1000px){.clientes{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.clientes{grid-template-columns:1fr}.clientes>div{padding:24px 22px}}
 
 /* contato */
 .contato{position:relative;overflow:hidden;background:var(--marinho);color:#fff}
@@ -462,6 +462,10 @@ a.rt:hover{color:var(--azul-escuro)}
 @media(max-width:860px){.rt-cab{grid-template-columns:1fr;align-items:start}.rt-ponte{grid-template-columns:1fr}.rt-elo{position:relative;left:auto;top:auto;margin:-34px auto;transform:rotate(90deg)}.rt-base{grid-template-columns:1fr}.rt-base .btn{justify-self:start}}
 @media(max-width:560px){.rt-num{grid-template-columns:1fr;gap:18px}.rt-num>div{padding:0;border-left:0}}
 .galeria.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.galeria.g3 figure:first-child{grid-row:span 2}
+.galeria.g3 figure:first-child img{aspect-ratio:auto}
+.galeria.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.projetos-cont{padding-top:clamp(8px,2vw,24px)}
 @media(max-width:760px){.galeria.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -519,15 +523,6 @@ a.rt:hover{color:var(--azul-escuro)}
       <p class="destaque">Decisions based on real data, not assumptions.</p>
     </div>
     <img width="1153" height="463" src="../img/nuvem-b.jpg" alt="Complete point cloud of an industrial unit" loading="lazy" decoding="async">
-  </div>
-</section>
-
-<section class="offshore">
-  <img width="1440" height="960" src="../img/offshore.jpg" alt="" loading="lazy" decoding="async">
-  <div class="wrap">
-    <div class="rotulo"><span class="hachura"></span>The offshore setting</div>
-    <h2>Where the margin for error is zero.</h2>
-    <p>Our precision 3D Modeling masters the complexity of Industrial Piping projects and eliminates clashes, keeping execution on budget and on schedule.</p>
   </div>
 </section>
 
@@ -617,7 +612,7 @@ a.rt:hover{color:var(--azul-escuro)}
         <li><div><b>Horizontal rotation</b><span>At the same time, the whole scanner body rotates 360° on its axis, ensuring complete coverage of the surrounding space.</span></div></li>
         <li><div><b>Point calculation</b><span>For each of the millions of laser pulses, the sensor measures the distance precisely. The result is a “point cloud”, where every point has accurate X, Y and Z coordinates.</span></div></li>
       </ol>
-      <div class="resultado"><b>Result</b><p>A faithful, complete 3D reconstruction of the space, ready to become intelligence for your project.</p></div>
+      <div class="resultado"><b>Result</b><p>A faithful, complete 3D reconstruction of the space, the “as built”, ready to be turned into an orthogonal model for the fabrication of your project.</p></div>
     </div>
     <div class="mosaico">
       <img width="879" height="578" src="../img/tec-b.jpg" alt="3D model of color-coded piping lines" loading="lazy" decoding="async">
@@ -659,10 +654,10 @@ a.rt:hover{color:var(--azul-escuro)}
     </div>
     <ol class="fluxo">
       <li><p>3D Scanning and Reality Capture</p><b>1</b></li>
-      <li><p>Processing and Point Cloud Creation</p><b>2</b></li>
-      <li><p>Intelligent 3D Modeling</p><b>3</b></li>
+      <li><p>Point Cloud Processing and Scan Registration</p><b>2</b></li>
+      <li><p>Orthogonal 3D Assembly</p><b>3</b></li>
       <li><p>Installation Simulation and Clash Detection</p><b>4</b></li>
-      <li><p>Isometric and Spool Extraction for Fabrication</p><b>5</b></li>
+      <li><p>Extraction of Isometric Drawings, Steel Structure and Detailing for Fabrication</p><b>5</b></li>
     </ol>
   </div>
 </section>
@@ -677,7 +672,7 @@ a.rt:hover{color:var(--azul-escuro)}
     <article class="proj">
       <div class="proj-cab">
         <div><span class="tag">Highlight</span><h3 style="font-size:1.9rem">Project in 25 days</h3></div>
-        <p>On this challenging project, we used the point cloud to design a pipe line that avoids every existing obstruction. The result was a full cycle, from design to installation, completed in just 25 days.</p>
+        <p>On this challenging project, we used the point cloud to design a pipe line that improves the layout of the valve manifold, as requested by the platform, to enhance operating conditions, a priority for the technical team. Staying aligned with the client this way ensures better service. The offshore crew also took part, preparing sketches of the sections that had no point cloud. It was a joint effort that led to a positive result.</p>
       </div>
       <div class="galeria">
         <figure><button><img width="870" height="615" src="../img/p25-modelo.jpg" alt="3D model of the pipe line in yellow over the point cloud" loading="lazy" decoding="async"></button><figcaption>3D model</figcaption></figure>
@@ -709,6 +704,20 @@ a.rt:hover{color:var(--azul-escuro)}
         <figure><button><img width="831" height="651" src="../img/rev-c.jpg" alt="Elevation view of the model over the point cloud" loading="lazy" decoding="async"></button></figure>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="offshore">
+  <img width="1440" height="960" src="../img/offshore.jpg" alt="" loading="lazy" decoding="async">
+  <div class="wrap">
+    <div class="rotulo"><span class="hachura"></span>The offshore setting</div>
+    <h2>Where the margin for error is zero.</h2>
+    <p>Our precision 3D Modeling masters the complexity of Industrial Piping projects and eliminates clashes, keeping execution on budget and on schedule.</p>
+  </div>
+</section>
+
+<section class="faixa nevoa projetos-cont" aria-label="More completed projects">
+  <div class="wrap">
 
     <article class="proj">
       <div class="proj-cab">
@@ -727,7 +736,7 @@ a.rt:hover{color:var(--azul-escuro)}
       <div class="proj-cab">
         <div><span class="tag">New project · Cellar Deck · P08</span><h3>New line under the Cellar Deck ceiling</h3>
           <ul class="specs"><li>DN 6" XXS</li><li>Flanges CL-1500</li><li>Autodesk Plant 3D</li></ul></div>
-        <p>This line did not exist under the Cellar Deck ceiling. It is a new DN 6" XXS pipe with CL-1500 flanges, designed with the help of the point cloud to avoid clashes; we even took the flange bolt orientation from it. A flexibility analysis was also performed, and every support followed its guidance.</p>
+        <p>This line did not exist in the point cloud. It is a new project under the Cellar Deck ceiling, a DN 6" XXS pipe with CL-1500 flanges, designed with the help of the point cloud to avoid clashes; we even took the flange bolt orientation from it. A flexibility analysis was also performed, and every support followed its guidance. The project was developed in Autodesk Plant 3D.</p>
       </div>
       <div class="galeria g3">
         <figure><button><img width="610" height="418" src="../img/n75.jpg" alt="Photos of the line’s spools installed on the Cellar Deck" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Spools 1 to 6</figcaption></figure>
@@ -735,7 +744,29 @@ a.rt:hover{color:var(--azul-escuro)}
         <figure><button><img width="481" height="363" src="../img/cd-campo5.jpg" alt="Vertical run of the line going down the side of the platform, over the sea" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
         <figure><button><img width="268" height="201" src="../img/cd-campo1.jpg" alt="Elbow of the new line over the Cellar Deck grating" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
         <figure><button><img width="435" height="326" src="../img/cd-campo3.jpg" alt="CL-1500 flange and elbow during installation, held by a chain hoist" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installation</figcaption></figure>
-        <figure><button><img width="434" height="325" src="../img/cd-campo4.jpg" alt="Spool with flange and elbow supported during installation" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installation</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-cab">
+        <div><span class="tag">New project</span><h3>Flanged section: from the 3D model to installation</h3></div>
+        <p>The section was modeled over the point cloud, with valves, flanges and supports, and installed in the field according to the 3D model.</p>
+      </div>
+      <div class="galeria duas">
+        <figure><button><img width="743" height="733" src="../img/flange-modelo.jpg" alt="3D model of the section with valves and flanges over the point cloud" loading="lazy" decoding="async"></button><figcaption>3D model</figcaption></figure>
+        <figure><button><img width="434" height="325" src="../img/cd-campo4.jpg" alt="The same section with flange and elbow installed in the field" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-cab">
+        <div><span class="tag">Field installation</span><h3>Hot tap on a 16" line over the sea</h3></div>
+        <p>Our 3D modeling process makes piping installation in the field reliable.</p>
+      </div>
+      <div class="galeria alto">
+        <figure><button><img width="601" height="800" src="../img/furo1.jpg" alt="Equipment lifted over the sea during installation" loading="lazy" decoding="async"></button></figure>
+        <figure><button><img width="601" height="800" src="../img/furo2.jpg" alt="16-inch line over the sea" loading="lazy" decoding="async"></button></figure>
+        <figure><button><img width="601" height="800" src="../img/furo3.jpg" alt="Field installation over the sea" loading="lazy" decoding="async"></button></figure>
       </div>
     </article>
 
@@ -747,8 +778,9 @@ a.rt:hover{color:var(--azul-escuro)}
       </div>
       <div class="galeria">
         <figure><button><img width="640" height="569" src="../img/s79.jpg" alt="Model of the supports on the platform leg" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="892" height="519" src="../img/s80.jpg" alt="Colored point cloud with the modeled structure" loading="lazy" decoding="async"></button></figure>
+        <figure><button><img width="634" height="617" src="../img/s-pernas1.jpg" alt="Supports and piping modeled next to the platform leg, over the point cloud" loading="lazy" decoding="async"></button></figure>
         <figure><button><img width="755" height="551" src="../img/s84.jpg" alt="Steel platform modeled in Advance Steel" loading="lazy" decoding="async"></button></figure>
+        <figure><button><img width="625" height="698" src="../img/s-pernas2.jpg" alt="View of the steel structure modeled beside the platform leg" loading="lazy" decoding="async"></button></figure>
       </div>
     </article>
 
@@ -764,17 +796,6 @@ a.rt:hover{color:var(--azul-escuro)}
       </div>
     </article>
 
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Stage 3 · Field installation</span><h3>Hot tap on a 16" line over the sea</h3></div>
-        <p>Our 3D modeling process makes piping installation in the field reliable.</p>
-      </div>
-      <div class="galeria alto">
-        <figure><button><img width="601" height="800" src="../img/furo1.jpg" alt="Equipment lifted over the sea during installation" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="601" height="800" src="../img/furo2.jpg" alt="16-inch line over the sea" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="601" height="800" src="../img/furo3.jpg" alt="Field installation over the sea" loading="lazy" decoding="async"></button></figure>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -787,6 +808,8 @@ a.rt:hover{color:var(--azul-escuro)}
     <div class="clientes">
       <div><small>Client</small><strong>Trident Energy</strong></div>
       <div><small>Client</small><strong>STEP Oil &amp; Gas</strong></div>
+      <div><small>Client</small><strong>Avantis</strong></div>
+      <div><small>Client</small><strong>STX Energia</strong></div>
       <div class="cli-parc"><small>Fabrication partner</small><strong><a href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco <span aria-hidden="true">↗</span></a></strong><p>From the scan to the fabricated part. <a href="#railteco">About the partnership →</a></p></div>
     </div>
   </div>
@@ -1329,14 +1352,14 @@ COMPANY FACTS
 - Equipment: FARO Laser Scanner.
 - Benefits: High Precision (every designed layout fits perfectly at installation, with no field adjustments); Lower Costs (avoiding a single fabrication error or one hour of rework during installation pays for the whole scanning investment); Operational Safety (captures data from hard-to-reach or hazardous areas without exposing technicians to risk).
 - How the scanner works: 1) emits a safe laser beam; 2) a high-speed internal mirror sweeps the vertical plane; 3) the scanner body rotates 360 degrees; 4) for each of the millions of pulses it measures the distance, creating the point cloud, where every point has X, Y and Z coordinates.
-- Process flow: 1 3D Scanning and Reality Capture; 2 Processing and Point Cloud Creation; 3 Intelligent 3D Modeling; 4 Installation Simulation and Clash Detection; 5 Isometric and Spool Extraction for Fabrication.
+- Process flow: 1 3D Scanning and Reality Capture; 2 Point Cloud Processing and Scan Registration; 3 Orthogonal 3D Assembly; 4 Installation Simulation and Clash Detection; 5 Extraction of Isometric Drawings, Steel Structure and Detailing for Fabrication.
 - Installation simulation: the new piping is modeled over the point cloud and checked against everything already in the plant; clashes are solved on the computer before fabrication, and only then are isometrics and spools issued. The website has an interactive simulator that shows this.
-- Lead time: depends on the size of the area and the scope. Real reference: on the "Project in 25 days", the full cycle, from design to installation, took 25 days. The timeline for each case comes with the quote.
+- Lead time: depends on the size of the area and the scope. Real reference: the "Project in 25 days", which reorganized the valve manifold layout of a platform, was carried out in 25 days. The timeline for each case comes with the quote.
 - Shop scanning: besides platforms and plants, scanning can also be done at the pipe shop (fabrication yard).
-- Delivery stages: Stage 1 3D Modeling (new piping systems modeled over the point cloud, using the As-Built survey to solve clashes before fabrication); Stage 2 Technical Documentation (fabrication isometrics, installation sketches for the field crew, structural drawings); Stage 3 Field Installation.
-- Projects: "Project in 25 days" (line designed over the point cloud, from design to installation in 25 days). Line modeled over the cloud and installed in the field on the same route. System upgrade with supports and structural reinforcement under the deck, installed with zero clashes. New line under the Cellar Deck ceiling on P08, DN 6" XXS pipe, CL-1500 flanges, with flexibility analysis, done in Autodesk Plant 3D. Pipeline supports on the BB/BE platform leg, modeled in Autodesk Advance Steel. Hot tap on a 16" line over the sea.
+- Delivery stages: Stage 1 3D Modeling (new piping systems modeled over the point cloud, using the As-Built survey to solve clashes before fabrication); Stage 2 Technical Documentation (fabrication isometrics, installation sketches for the field crew, structural drawings). Then comes field installation, following the model.
+- Projects: "Project in 25 days" (pipe line designed over the point cloud to improve the valve manifold layout, as requested by the platform; the offshore crew helped with sketches of the sections with no point cloud). Line modeled over the cloud and installed in the field on the same route. System upgrade with supports and structural reinforcement under the deck, installed with zero clashes. New line under the Cellar Deck ceiling on P08, DN 6" XXS pipe, CL-1500 flanges, with flexibility analysis, done in Autodesk Plant 3D. Pipeline supports on the BB/BE platform leg, modeled in Autodesk Advance Steel. Hot tap on a 16" line over the sea. Section with valves and flanges modeled over the point cloud and installed in the field according to the model.
 - Software mentioned: Autodesk Plant 3D (piping) and Autodesk Advance Steel (steel structures). Point cloud in RCP format.
-- Clients: Trident Energy and STEP Oil & Gas.
+- Clients: Trident Energy, STEP Oil & Gas, Avantis and STX Energia.
 - Partnership: ALT Railteco (website https://altrailteco.com/), a metalworks company with more than 25 years of experience, an 11,000 m2 factory in Paraíba do Sul (RJ), serving oil and gas, metro and railway. Arranjo does the field survey with Laser Scanner and the technical documentation; ALT Railteco fabricates parts for Drilling and Integrity / heavy metalwork, such as pipe spools and steel structures. Each company completes the other.
 - Quote: through the "Request a quote" form on the website, with name, company, email, service, location, approximate size, desired timeline and description. The request goes to the team by email.
 - Contact: Macaé Trade Center, rooms 108 and 109, R. Abílio Moreira de Miranda, 45, Imbetiba, Macaé-RJ, 27915-250, Brazil. Email contato@arranjoconsultoria.com.br. Phone +55 22 9908-5096.`;
@@ -1344,7 +1367,7 @@ const CONTATO='Reach our team at contato@arranjoconsultoria.com.br or by phone a
 const COT=/price|pricing|cost|budget|quot|proposal|lead time|how long|timeline|deadline|turnaround|pre[cç]o|valor|or[cç]amento|cota[cç]|prazo/i;
 const LOCAL=[
  [/pipe ?shop|shop|yard|factory|fabrication site/,'Yes. Besides platforms and industrial plants, scanning can also be done at the pipe shop (fabrication yard). To assess your case, please use the quote form.'],
- [/lead time|how long|timeline|deadline|turnaround|take/,'The timeline depends on the size of the area and the scope (scanning, modeling and documentation). As a reference, on the Project in 25 days the full cycle, from design to installation, took 25 days. The timeline for your case comes with the quote.'],
+ [/lead time|how long|timeline|deadline|turnaround|take/,'The timeline depends on the size of the area and the scope (scanning, modeling and documentation). As a reference, the Project in 25 days was carried out in 25 days. The timeline for your case comes with the quote.'],
  [/price|pricing|cost|budget|quot|proposal/,'Each quote is prepared for the scope of your plant. Fill in the quote form with the essential details and the Arranjo team will get back to you with a proposal.'],
  [/simulat/,'In the installation simulation, the new piping is modeled over the point cloud and checked against everything that already exists. Clashes are solved on the computer, before fabrication, and only then are the isometrics and spools issued. You can try this in the simulator on this website.'],
  [/railteco|partner/,'Arranjo has a partnership with ALT Railteco. Arranjo does the field survey with Laser Scanner and the technical documentation, and ALT Railteco fabricates parts for Drilling and Integrity, such as pipe spools and steel structures.'],
@@ -1353,11 +1376,11 @@ const LOCAL=[
  [/cloud|points/,'The point cloud is the result of the scan: millions of measurement points, each with accurate X, Y and Z coordinates, which together form a faithful 3D reconstruction of the space in its "as-is" condition.'],
  [/twin|digital|as-?is/,'The Digital Twin is an exact, data-rich virtual replica of your facility, created from 3D Laser Scanning. It is the basis for all planning and design.'],
  [/how does|work|laser|scanner|faro|technolog/,'We use a FARO Laser Scanner. It emits a safe laser beam, an internal mirror sweeps the vertical plane and the body rotates 360 degrees. For each pulse the sensor measures the distance, building the point cloud.'],
- [/process|stage|step|flow/,'The flow has 5 steps: 1) 3D Scanning and Reality Capture; 2) Processing and Point Cloud Creation; 3) Intelligent 3D Modeling; 4) Installation Simulation and Clash Detection; 5) Isometric and Spool Extraction for Fabrication.'],
+ [/process|stage|step|flow/,'The flow has 5 steps: 1) 3D Scanning and Reality Capture; 2) Point Cloud Processing and Scan Registration; 3) Orthogonal 3D Assembly; 4) Installation Simulation and Clash Detection; 5) Extraction of Isometric Drawings, Steel Structure and Detailing for Fabrication.'],
  [/software|program|autodesk|plant 3d|steel/,'In our portfolio projects we use Autodesk Plant 3D for piping and Autodesk Advance Steel for steel structures, always over the point cloud.'],
- [/client|customer|who do you/,'Our clients include Trident Energy and STEP Oil & Gas. We also partner with ALT Railteco, which fabricates spools and steel structures.'],
+ [/client|customer|who do you/,'Our clients include Trident Energy, STEP Oil & Gas, Avantis and STX Energia. We also partner with ALT Railteco, which fabricates spools and steel structures.'],
  [/benefit|advantage|why|saving|safety|safe/,'There are three main gains: High Precision (the designed layout fits at installation, with no field adjustments), Lower Costs (avoiding a single fabrication error already pays for the scan) and Operational Safety (data from hazardous areas without exposing technicians).'],
- [/project|25 days|case|example|offshore|platform/,'One highlight is the Project in 25 days: a pipe line designed over the point cloud, from design to installation in just 25 days. We have also delivered upgrades with zero clashes, a new DN 6" XXS line on the P08 Cellar Deck and a hot tap on a 16" line over the sea. The images are in the Projects section.'],
+ [/project|25 days|case|example|offshore|platform/,'One highlight is the Project in 25 days: a pipe line designed over the point cloud to improve the valve manifold layout of a platform. We have also delivered upgrades with zero clashes, a new DN 6" XXS line on the P08 Cellar Deck and a hot tap on a 16" line over the sea. The images are in the Projects section.'],
  [/document|isometric|spool|drawing/,'We deliver fabrication isometrics generated from the validated 3D model, installation sketches to guide the field crew and structural drawings.']
 ];
 const local=q=>{q=q.toLowerCase();for(const[r,t]of LOCAL)if(r.test(q))return t;return 'I can explain 3D laser scanning, installation simulation, timelines, our completed projects and how to request a quote. What would you like to know?'};
