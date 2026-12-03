@@ -16,9 +16,15 @@
 - Parceria com a ALT Railteco: https://altrailteco.com/
 
 ## Páginas
-- [Site institucional](https://arranjoconsultoria.com.br/): solução, tecnologia, simulador interativo de escaneamento e interferências, processo, projetos realizados, clientes, parceria ALT Railteco, solicitação de cotação e contato.
-- [Solicitar cotação](https://arranjoconsultoria.com.br/#cotacao)
-- [Projetos](https://arranjoconsultoria.com.br/#projetos)
+- [Início](https://arranjoconsultoria.com.br/): apresentação da Arranjo e acesso a todas as páginas.
+- [Solução](https://arranjoconsultoria.com.br/solucao/): escaneamento 3D a laser, Gêmeo Digital e Scanner FARO.
+- [Tecnologia](https://arranjoconsultoria.com.br/tecnologia/): como o laser scanner gera a nuvem de pontos.
+- [Simulador](https://arranjoconsultoria.com.br/simulador/): simulador interativo de escaneamento e interferências.
+- [Processo](https://arranjoconsultoria.com.br/processo/): as 5 etapas, do escaneamento à fabricação.
+- [Projetos](https://arranjoconsultoria.com.br/projetos/): projetos offshore, do modelo 3D à instalação em campo.
+- [Clientes](https://arranjoconsultoria.com.br/clientes/): Trident Energy, STEP Oil & Gas, Avantis e STX Energia.
+- [ALT Railteco](https://arranjoconsultoria.com.br/alt-railteco/): parceria do escaneamento à peça fabricada.
+- [Contato e cotação](https://arranjoconsultoria.com.br/contato/): endereço, e-mail, telefone e formulário de cotação.
 - [English version](https://arranjoconsultoria.com.br/en/): versão completa do site em inglês.
 
 ## Contato

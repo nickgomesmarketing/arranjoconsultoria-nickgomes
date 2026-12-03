@@ -252,6 +252,53 @@ dialog form{text-align:right;margin-bottom:8px}
 .pv-corpo p,.pv-corpo li{color:var(--cinza);max-width:none}
 .pv-corpo ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .pv-corpo small{color:var(--cinza)}
+/* páginas: cabeçalho de cada aba */
+.pag-topo{position:relative;overflow:hidden;background:var(--marinho);color:#fff;border-bottom:2px solid var(--azul);
+  background-image:linear-gradient(rgba(95,135,236,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(95,135,236,.09) 1px,transparent 1px);background-size:36px 36px}
+.pag-topo::after{content:"";position:absolute;right:-40px;bottom:-2px;width:min(46vw,520px);height:6px;background:repeating-linear-gradient(115deg,var(--verde) 0 6px,transparent 6px 12px)}
+.pag-topo .wrap{position:relative;padding-block:clamp(36px,6vw,70px) clamp(30px,5vw,54px);display:grid;gap:12px}
+.migalhas{display:flex;flex-wrap:wrap;gap:8px;font:500 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sobre-marinho-2);margin:0;padding:0;list-style:none}
+.migalhas li+li::before{content:"/";margin-right:8px;color:var(--verde)}
+.migalhas a{color:var(--sobre-marinho-2);text-decoration:none}
+.migalhas a:hover{color:#fff}
+.migalhas [aria-current]{color:var(--verde)}
+.pag-topo h1{font-size:clamp(2.5rem,6.4vw,4.4rem);line-height:1;color:#fff}
+.pag-topo p{font-size:1.12rem;color:#C9D6F2;max-width:60ch;margin:0}
+.pag-topo+#simulador{padding-top:clamp(56px,8vw,104px)!important}
+.topo nav a[aria-current="page"]{color:var(--azul);box-shadow:inset 0 -2px 0 var(--verde)}
+.topo nav a.btn[aria-current="page"]{color:#fff;box-shadow:none}
+/* página inicial: cartões das abas */
+.abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.aba-card{display:grid;grid-template-rows:auto 1fr;background:var(--papel);border:1px solid var(--linha);border-radius:4px;overflow:hidden;color:var(--tinta);text-decoration:none;transition:transform .35s var(--sai),box-shadow .35s,border-color .35s}
+.aba-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--marinho)}
+.aba-card>div{padding:20px 22px 22px;display:grid;gap:6px;align-content:start}
+.aba-card small{font:500 .72rem var(--mono);letter-spacing:.14em;color:var(--azul)}
+.aba-card h3{font-size:1.45rem}
+.aba-card p{color:var(--cinza);font-size:.97rem}
+.aba-card span{margin-top:6px;font-weight:600;color:var(--azul)}
+.aba-card:hover,.aba-card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,22,48,.12);border-color:var(--azul)}
+.abas-cli{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:20px 22px;background:var(--marinho);color:#fff;border-radius:4px;text-decoration:none}
+.abas-cli small{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
+.abas-cli span{font:700 1.08rem var(--display);flex:1 1 280px}
+.abas-cli b{color:#fff;font-weight:600}
+.abas-cli:hover b{color:var(--verde)}
+@media(max-width:960px){.abas{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.abas{grid-template-columns:1fr}}
+/* chamada final de cada página */
+.cta-faixa{background:var(--azul);color:#fff;position:relative;overflow:hidden}
+.cta-faixa::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 22px);pointer-events:none}
+.cta-faixa .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding-block:clamp(48px,7vw,84px)}
+.cta-faixa .rotulo{color:#fff}
+.cta-faixa h2{color:#fff;max-width:20ch}
+.cta-faixa p{color:#E3EBFD;margin-top:10px}
+.cta-faixa .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.cta-faixa .btn.verde{color:var(--marinho)}
+.btn.vazado.claro{color:#fff;border-color:#fff;background:transparent}
+.btn.vazado.claro:hover{background:rgba(255,255,255,.12)}
+/* rodapé: mapa das páginas */
+.rod-mapa{display:flex;flex-wrap:wrap;gap:8px 20px;width:100%;border-top:1px solid rgba(159,176,214,.18);padding-top:16px}
+.rod-mapa a{color:var(--sobre-marinho);text-decoration:none;font-weight:500}
+.rod-mapa a:hover{color:var(--verde)}
 /* rodapé: links legais */
 .rod-links{display:flex;flex-wrap:wrap;gap:18px;width:100%;border-top:1px solid rgba(159,176,214,.18);padding-top:16px}
 .rod-links a,.rod-links button{color:var(--sobre-marinho);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -478,17 +525,17 @@ a.rt:hover{color:var(--azul-escuro)}
     <a class="marca" href="#inicio" aria-label="Arranjo Consultoria, início"><svg viewBox="0 0 930 238" aria-hidden="true"><use href="#logoArr"/></svg><span class="marca-sub" aria-hidden="true">consultoria</span></a>
     <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu">
-      <a href="#solucao">Solução</a>
-      <a href="#tecnologia">Tecnologia</a>
-      <a href="#simulador">Simulador</a>
-      <a href="#processo">Processo</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#clientes">Clientes</a>
-      <a href="#railteco">ALT Railteco</a>
-      <a href="#contato">Contato</a>
-      <a href="#cotacao" class="btn">Solicitar cotação</a>
+      <a href="solucao/">Solução</a>
+      <a href="tecnologia/">Tecnologia</a>
+      <a href="simulador/">Simulador</a>
+      <a href="processo/">Processo</a>
+      <a href="projetos/">Projetos</a>
+      <a href="clientes/">Clientes</a>
+      <a href="alt-railteco/">ALT Railteco</a>
+      <a href="contato/">Contato</a>
+      <a href="contato/#cotacao" class="btn">Solicitar cotação</a>
     </nav>
-    <div class="idioma" role="group" aria-label="Idioma"><span aria-current="true" lang="pt-BR">PT</span><a href="/en/" hreflang="en" lang="en" title="English version">EN</a></div>
+    <div class="idioma" role="group" aria-label="Idioma"><span aria-current="true" lang="pt-BR">PT</span><a href="en/" hreflang="en" lang="en" title="English version">EN</a></div>
   </div>
 </header>
 
@@ -500,8 +547,8 @@ a.rt:hover{color:var(--azul-escuro)}
       <h1>Engenharia de <span>Precisão</span></h1>
       <p class="lead">Otimizando projetos, reduzindo custos e eliminando riscos com a tecnologia de Escaneamento 3D a Laser da Arranjo Consultoria.</p>
       <div class="acoes">
-        <a class="btn" href="#simulador">Simular um escaneamento</a>
-        <a class="btn vazado" href="#projetos">Ver projetos</a>
+        <a class="btn" href="simulador/">Simular um escaneamento</a>
+        <a class="btn vazado" href="projetos/">Ver projetos</a>
       </div>
       <p class="rotulo" style="margin:22px 0 0">Atendimento em todo o Brasil</p>
     </div>
@@ -513,417 +560,35 @@ a.rt:hover{color:var(--azul-escuro)}
   </div>
 </section>
 
-<section class="faixa nevoa" id="solucao">
-  <div class="wrap duo">
-    <div class="txt">
-      <div class="rotulo"><span class="hachura"></span>O que fazemos</div>
-      <h2>Sua planta em ambiente virtual com precisão milimétrica</h2>
-      <p>Através do Escaneamento 3D a Laser, capturamos todos os detalhes físicos da instalação e criamos um Gêmeo Digital: uma réplica virtual exata, rica em dados e pronta para o seu projeto.</p>
-      <p>O resultado é um modelo 3D completo, composto por milhões de pontos de medição, que mostra a condição “as-is” (como está) da sua planta e serve como base para todo o planejamento e projeto.</p>
-      <p class="destaque">Decisões baseadas em dados reais, não em suposições.</p>
-    </div>
-    <img width="1153" height="463" src="img/nuvem-b.jpg" alt="Nuvem de pontos completa de uma unidade industrial" loading="lazy" decoding="async">
-  </div>
-</section>
-
-<section class="faixa">
-  <div class="wrap">
-    <div class="duo" style="margin-bottom:44px">
-      <div class="txt">
-        <div class="rotulo"><span class="hachura"></span>Laser Scanner</div>
-        <h2>Scanner FARO: o levantamento que evita o retrabalho</h2>
-      </div>
-      <div class="ilu-scan" role="img" aria-label="Ilustração de um laser scanner em tripé emitindo feixes sobre a nuvem de pontos de uma planta">
-        <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sgBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10204A"/><stop offset="1" stop-color="#060D1F"/></linearGradient>
-            <pattern id="sgPt" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.3" fill="#5F87EC"/></pattern>
-            <pattern id="sgPtC" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.5" fill="#3FB5E0"/></pattern>
-            <pattern id="sgPtA" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.5" fill="#F2D83A"/></pattern>
-            <radialGradient id="sgGlow"><stop offset="0" stop-color="#29D80F" stop-opacity=".7"/><stop offset="1" stop-color="#29D80F" stop-opacity="0"/></radialGradient>
-            <linearGradient id="sgCorpo" x1="0" x2="1"><stop offset="0" stop-color="#8FA0C4"/><stop offset=".45" stop-color="#EEF2FA"/><stop offset="1" stop-color="#7F90B5"/></linearGradient>
-          </defs>
-          <rect width="800" height="450" fill="url(#sgBg)"/>
-          <polygon points="250,30 760,30 760,310 250,310" fill="url(#sgPt)" opacity=".45"/>
-          <polygon points="0,0 250,30 250,310 0,380" fill="url(#sgPt)" opacity=".28"/>
-          <polygon points="0,380 250,310 760,310 800,330 800,450 0,450" fill="url(#sgPt)" opacity=".22"/>
-          <rect x="250" y="96" width="510" height="24" fill="url(#sgPtC)" opacity=".85"/>
-          <rect x="250" y="150" width="510" height="16" fill="url(#sgPtC)" opacity=".6"/>
-          <rect x="610" y="30" width="28" height="280" fill="url(#sgPtC)" opacity=".75"/>
-          <rect x="440" y="182" width="96" height="128" rx="44" fill="url(#sgPtA)" opacity=".7"/>
-          <rect x="690" y="120" width="70" height="190" fill="url(#sgPtA)" opacity=".45"/>
-          <g class="sg-feixe" stroke="#29D80F" stroke-linecap="round">
-            <line x1="330" y1="221" x2="740" y2="106" stroke-width="1.6" opacity=".75"/>
-            <line x1="330" y1="221" x2="624" y2="60" stroke-width="1.4" opacity=".6"/>
-            <line x1="330" y1="221" x2="560" y2="158" stroke-width="1.4" opacity=".6"/>
-            <line x1="330" y1="221" x2="488" y2="236" stroke-width="1.6" opacity=".7"/>
-            <line x1="330" y1="221" x2="720" y2="250" stroke-width="1.2" opacity=".45"/>
-            <line x1="330" y1="221" x2="420" y2="60" stroke-width="1.2" opacity=".45"/>
-            <line x1="330" y1="221" x2="150" y2="120" stroke-width="1.2" opacity=".4"/>
-            <g stroke="none">
-              <circle class="sg-hit" cx="740" cy="106" r="14" fill="url(#sgGlow)"/><circle cx="740" cy="106" r="3" fill="#29D80F"/>
-              <circle class="sg-hit" cx="624" cy="60" r="12" fill="url(#sgGlow)"/><circle cx="624" cy="60" r="2.6" fill="#29D80F"/>
-              <circle class="sg-hit" cx="560" cy="158" r="12" fill="url(#sgGlow)"/><circle cx="560" cy="158" r="2.6" fill="#29D80F"/>
-              <circle class="sg-hit" cx="488" cy="236" r="14" fill="url(#sgGlow)"/><circle cx="488" cy="236" r="3" fill="#29D80F"/>
-              <circle cx="720" cy="250" r="2.4" fill="#29D80F"/><circle cx="420" cy="60" r="2.4" fill="#29D80F"/><circle cx="150" cy="120" r="2.4" fill="#29D80F"/>
-            </g>
-          </g>
-          <g stroke="#C9D4EE" stroke-width="5" stroke-linecap="round"><line x1="330" y1="264" x2="268" y2="430"/><line x1="330" y1="264" x2="394" y2="430"/><line x1="330" y1="264" x2="338" y2="440"/></g>
-          <rect x="302" y="256" width="56" height="10" rx="3" fill="#C9D4EE"/>
-          <rect x="308" y="190" width="44" height="68" rx="9" fill="url(#sgCorpo)"/>
-          <rect x="317" y="200" width="26" height="40" rx="5" fill="#0A1630"/>
-          <circle cx="330" cy="221" r="8" fill="#29D80F"/><circle cx="330" cy="221" r="18" fill="url(#sgGlow)"/>
-          <rect x="308" y="246" width="44" height="4" fill="#004FE1"/>
-          <g font-family="IBM Plex Mono, Consolas, monospace" font-size="13" fill="#C9D4EE">
-            <rect x="500" y="250" width="214" height="26" rx="4" fill="#0A1630" opacity=".85"/>
-            <text x="512" y="268">X 12.408 · Y 3.215 · Z 2.947</text>
-          </g>
-        </svg>
-      </div>
-    </div>
-    <div class="tres">
-      <div>
-        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13"/><circle cx="18" cy="18" r="5"/><path d="M18 1v8M18 27v8M1 18h8M27 18h8"/></svg>
-        <h3>Alta Precisão</h3>
-        <p>Garantimos que cada arranjo projetado se encaixará perfeitamente na montagem. Eliminamos as interferências e os custos com ajustes em campo.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 8h28M4 8l6 22h16l6-22M12 16l6 7 6-7"/></svg>
-        <h3>Redução de Custos</h3>
-        <p>Evitar um único erro de fabricação ou uma hora de retrabalho na montagem paga todo o investimento no escaneamento. É inteligência que gera economia.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l13 5v9c0 8-5.5 13.5-13 16C10.5 30.5 5 25 5 17V8z"/><path d="M12 18l4.5 4.5L25 14"/></svg>
-        <h3>Segurança Operacional</h3>
-        <p>Capturamos dados de áreas de difícil acesso ou perigosas sem a necessidade de expor técnicos a riscos desnecessários.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="faixa marinho" id="tecnologia">
-  <div class="wrap duo" style="align-items:start">
-    <div>
-      <div class="rotulo"><span class="hachura"></span>Como funciona</div>
-      <h2 style="margin-bottom:24px">A tecnologia por trás da precisão</h2>
-      <ol class="passos">
-        <li><div><b>Emissão do feixe de laser</b><span>O scanner emite um feixe de laser seguro em direção a uma superfície.</span></div></li>
-        <li><div><b>Varredura vertical</b><span>Um espelho interno de alta velocidade gira e desvia o feixe de laser em um plano vertical, cobrindo o ambiente de cima a baixo.</span></div></li>
-        <li><div><b>Rotação horizontal</b><span>Simultaneamente, todo o corpo do scanner gira 360° em seu eixo, garantindo a cobertura completa de todo o ambiente ao redor.</span></div></li>
-        <li><div><b>Cálculo de pontos</b><span>Para cada um dos milhões de pulsos de laser, o sensor mede a distância com exatidão. O resultado é uma “nuvem de pontos”, onde cada ponto possui coordenadas X, Y e Z precisas.</span></div></li>
-      </ol>
-      <div class="resultado"><b>Resultado</b><p>Uma reconstrução 3D fidedigna e completa do ambiente, o “as built”, pronta para ser transformada em um modelo ortogonal para a fabricação do seu projeto.</p></div>
-    </div>
-    <div class="mosaico">
-      <img width="879" height="578" src="img/tec-b.jpg" alt="Modelo 3D de linhas de tubulação codificadas por cor" loading="lazy" decoding="async">
-      <img width="1071" height="486" src="img/tec-a.jpg" alt="Nuvens de pontos coloridas de uma instalação" loading="lazy" decoding="async">
-      <img width="571" height="560" src="img/nuvem-a.jpg" alt="Vista superior de uma nuvem de pontos" loading="lazy" decoding="async" style="aspect-ratio:16/9;object-fit:cover">
-    </div>
-  </div>
-</section>
-
-<section class="faixa marinho" id="simulador" style="padding-top:0">
+<section class="faixa nevoa" id="abas">
   <div class="wrap">
     <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>Experimente</div>
-      <h2>Simulador de escaneamento e interferências</h2>
-      <p>Rode a varredura a laser, projete uma nova linha de tubulação sobre a nuvem de pontos e ajuste a rota até chegar a zero interferências, como fazemos nos projetos reais.</p>
+      <div class="rotulo"><span class="hachura"></span>Conheça a Arranjo</div>
+      <h2>Do escaneamento em campo à peça fabricada</h2>
     </div>
-    <div class="sim">
-      <div class="sim-abas" role="tablist">
-        <button role="tab" id="aba1" aria-selected="true"><i>1</i>Escanear</button>
-        <button role="tab" id="aba2" aria-selected="false"><i>2</i>Projetar nova linha</button>
-        <button role="tab" id="aba3" aria-selected="false" disabled><i>3</i>Extrair isométrico</button>
-      </div>
-      <div class="palco">
-        <canvas id="cv" aria-label="Visualização 3D da nuvem de pontos. Arraste para girar."></canvas>
-        <div class="hud" id="hud"></div>
-        <div class="dica">arraste para girar · passe o cursor para ler um ponto</div>
-      </div>
-      <div class="painel" id="painel"></div>
+    <div class="abas">
+      <a class="aba-card" href="solucao/"><img width="1153" height="463" src="img/nuvem-b.jpg" alt="" loading="lazy" decoding="async"><div><small>01</small><h3>Solução</h3><p>Sua planta em ambiente virtual com precisão milimétrica: Gêmeo Digital e Scanner FARO.</p><span>Conhecer →</span></div></a>
+      <a class="aba-card" href="tecnologia/"><img width="1071" height="486" src="img/tec-a.jpg" alt="" loading="lazy" decoding="async"><div><small>02</small><h3>Tecnologia</h3><p>Como o laser scanner transforma o ambiente em uma nuvem de milhões de pontos.</p><span>Conhecer →</span></div></a>
+      <a class="aba-card" href="simulador/"><img width="571" height="560" src="img/nuvem-a.jpg" alt="" loading="lazy" decoding="async"><div><small>03</small><h3>Simulador</h3><p>Rode uma varredura a laser e projete uma linha até zerar as interferências.</p><span>Experimentar →</span></div></a>
+      <a class="aba-card" href="processo/"><img width="1152" height="580" src="img/revamp-b.jpg" alt="" loading="lazy" decoding="async"><div><small>04</small><h3>Processo</h3><p>As 5 etapas, do escaneamento à extração dos desenhos para fabricação.</p><span>Conhecer →</span></div></a>
+      <a class="aba-card" href="projetos/"><img width="1600" height="1200" src="img/mc-campo.jpg" alt="" loading="lazy" decoding="async"><div><small>05</small><h3>Projetos</h3><p>Do modelo 3D à instalação em campo, em plataformas offshore.</p><span>Ver projetos →</span></div></a>
+      <a class="aba-card" href="alt-railteco/"><img width="482" height="448" src="img/cd-campo2.jpg" alt="" loading="lazy" decoding="async"><div><small>06</small><h3>ALT Railteco</h3><p>A parceria que leva o projeto do escaneamento à peça fabricada.</p><span>Conhecer a parceria →</span></div></a>
     </div>
-    <p class="nota" style="margin-top:14px;max-width:none">Demonstração didática com uma cena fictícia e simplificada. Um escaneamento real gera milhões de pontos e o projeto é desenvolvido em softwares de engenharia.</p>
+    <a class="abas-cli" href="clientes/"><small>Clientes</small><span>Trident Energy · STEP Oil &amp; Gas · Avantis · STX Energia</span><b>Ver clientes →</b></a>
   </div>
 </section>
 
-<section class="faixa" id="processo">
-  <div class="wrap">
-    <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>Do campo à fabricação</div>
-      <h2>Fluxo do processo</h2>
-    </div>
-    <ol class="fluxo">
-      <li><p>Escaneamento 3D e Captura da Realidade</p><b>1</b></li>
-      <li><p>Processamento da Nuvem de Pontos e União das Cenas</p><b>2</b></li>
-      <li><p>Montagem 3D Ortogonal</p><b>3</b></li>
-      <li><p>Simulação de Montagem e Verificação de Interferências</p><b>4</b></li>
-      <li><p>Extração dos Desenhos Isométricos, de Estrutura Metálica e Detalhamento para Fabricação</p><b>5</b></li>
-    </ol>
-  </div>
-</section>
-
-<section class="faixa nevoa" id="projetos">
-  <div class="wrap">
-    <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>Projetos realizados</div>
-      <h2>Do modelo 3D à instalação em campo</h2>
-    </div>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Destaque</span><h3 style="font-size:1.9rem">Projeto em 25 dias</h3></div>
-        <p>Neste projeto desafiador, utilizamos a nuvem de pontos para projetar uma linha de tubulação a fim de melhorar o arranjo do manifold de válvulas, conforme orientação da plataforma, aprimorando as condições de operação, uma preocupação do corpo técnico. Manter esse alinhamento com o cliente garante um atendimento melhor. A equipe de bordo também participou, elaborando croquis dos trechos que não tinham nuvem de pontos. Foi um trabalho conjunto que contribuiu para um resultado positivo.</p>
-      </div>
-      <div class="galeria">
-        <figure><button><img width="870" height="615" src="img/p25-modelo.jpg" alt="Modelo 3D da linha de tubulação em amarelo sobre a nuvem de pontos" loading="lazy" decoding="async"></button><figcaption>Modelo 3D</figcaption></figure>
-        <figure><button><img width="1280" height="590" src="img/p25-campo.jpg" alt="Linha instalada em campo" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Instalação em campo</figcaption></figure>
-        <figure><button><img width="1280" height="590" src="img/p25-campo2.jpg" alt="Outra vista da linha instalada em campo" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Instalação em campo</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Do modelo ao campo</span><h3>Linha modelada sobre a nuvem e montada no mesmo traçado</h3></div>
-        <p>A nova linha foi modelada como tubulação sólida diretamente sobre a nuvem de pontos da área, entre as tubulações e os equipamentos existentes. Em campo, foi montada no mesmo traçado definido no modelo.</p>
-      </div>
-      <div class="galeria mc">
-        <figure><button><img width="1549" height="689" src="img/mc-modelo1.jpg" alt="Nova linha em tubulação sólida cinza modelada sobre a nuvem de pontos colorida" loading="lazy" decoding="async"></button><figcaption>Modelo 3D</figcaption></figure>
-        <figure><button><img width="1600" height="648" src="img/mc-modelo2.jpg" alt="Vista do modelo com a nuvem de pontos completa ao redor da nova linha" loading="lazy" decoding="async"></button><figcaption>Modelo 3D</figcaption></figure>
-        <figure><button><img width="1600" height="1200" src="img/mc-campo.jpg" alt="A mesma linha montada em campo, em branco, entre as tubulações existentes" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Etapa 1 · A Modelagem 3D</span><h3>Revamp sobre a nuvem de pontos</h3></div>
-        <p>Modelagem de novos sistemas de tubulação sobre a nuvem de pontos. Esta metodologia utiliza o levantamento “As-Built” como base para o projeto, permitindo a análise e solução de interferências antes da fase de fabricação.</p>
-      </div>
-      <div class="galeria">
-        <figure><button><img width="747" height="571" src="img/revamp-a.jpg" alt="Modelagem de tubulação sobre nuvem de pontos" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="1152" height="580" src="img/revamp-b.jpg" alt="Detalhe de nova linha modelada" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="831" height="651" src="img/rev-c.jpg" alt="Vista de elevação do modelo sobre a nuvem de pontos" loading="lazy" decoding="async"></button></figure>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="offshore">
-  <img width="1440" height="960" src="img/offshore.jpg" alt="" loading="lazy" decoding="async">
-  <div class="wrap">
-    <div class="rotulo"><span class="hachura"></span>O cenário offshore</div>
-    <h2>Onde a margem para erro é zero.</h2>
-    <p>Nossa Modelagem 3D de precisão domina a complexidade de projetos de Tubulação Industrial e elimina interferências, garantindo a execução dentro do custo e do prazo.</p>
-  </div>
-</section>
-
-<section class="faixa nevoa projetos-cont" aria-label="Mais projetos realizados">
-  <div class="wrap">
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Projetos novos</span><h3>Modernização montada com zero interferências</h3></div>
-        <p>Modernização do sistema em que a nova tubulação foi projetada sobre a nuvem de pontos para desviar das interferências. Também foram elaborados os suportes e o reforço estrutural por baixo do piso, soldado nos reforços estruturais existentes. Modelada a partir da nuvem de pontos, construída e montada com zero interferências, para a satisfação do cliente.</p>
-      </div>
-      <div class="galeria">
-        <figure><button><img width="1029" height="534" src="img/novo-modelo.jpg" alt="Modelo 3D da nova linha em vermelho" loading="lazy" decoding="async"></button><figcaption>Modelo 3D</figcaption></figure>
-        <figure><button><img width="719" height="503" src="img/n70.jpg" alt="Detalhe do modelo 3D da linha" loading="lazy" decoding="async"></button><figcaption>Modelo 3D</figcaption></figure>
-        <figure><button><img width="960" height="720" src="img/novo-campo.jpg" alt="Linha montada em campo" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
-        <figure><button><img width="800" height="600" src="img/n69.jpg" alt="Tubulação montada em campo" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Projeto novo · Cellar Deck · P08</span><h3>Linha nova no teto do Cellar Deck</h3>
-          <ul class="specs"><li>DN 6" XXS</li><li>Flanges CL-1500</li><li>Autodesk Plant 3D</li></ul></div>
-        <p>Esta linha não existia na nuvem de pontos. Trata-se de um projeto novo no teto do Cellar Deck, de tubo DN 6" XXS com flanges CL-1500, projetado com o auxílio da nuvem de pontos para evitar interferências; dela extraímos até a rotação do parafuso do flange. Também foi elaborada a análise de flexibilidade, e todos os suportes seguiram a orientação dessa análise. O projeto foi desenvolvido no ambiente do Autodesk Plant 3D.</p>
-      </div>
-      <div class="galeria g3">
-        <figure><button><img width="610" height="418" src="img/n75.jpg" alt="Fotos dos spools da linha instalados no Cellar Deck" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Spools 1 a 6</figcaption></figure>
-        <figure><button><img width="482" height="448" src="img/cd-campo2.jpg" alt="Linha nova instalada sob o teto do Cellar Deck, com andaimes e o mar ao fundo" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
-        <figure><button><img width="481" height="363" src="img/cd-campo5.jpg" alt="Trecho vertical da linha descendo pela lateral da plataforma, sobre o mar" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
-        <figure><button><img width="268" height="201" src="img/cd-campo1.jpg" alt="Curva da linha nova sobre a grade do Cellar Deck" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
-        <figure><button><img width="435" height="326" src="img/cd-campo3.jpg" alt="Flange CL-1500 e curva da linha durante a montagem, sustentada por talha" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montagem</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Projeto novo</span><h3>Trecho flangeado: do modelo 3D à montagem</h3></div>
-        <p>O trecho foi modelado sobre a nuvem de pontos, com válvulas, flanges e suportes, e montado em campo conforme o modelo 3D.</p>
-      </div>
-      <div class="galeria duas">
-        <figure><button><img width="743" height="733" src="img/flange-modelo.jpg" alt="Modelo 3D do trecho com válvulas e flanges sobre a nuvem de pontos" loading="lazy" decoding="async"></button><figcaption>Modelo 3D</figcaption></figure>
-        <figure><button><img width="434" height="325" src="img/cd-campo4.jpg" alt="O mesmo trecho com flange e curva montado em campo" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Montado em campo</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Instalação em campo</span><h3>Furo em linha de 16" sobre o mar</h3></div>
-        <p>Nosso processo de modelagem 3D garante confiabilidade na montagem das tubulações em campo.</p>
-      </div>
-      <div class="galeria alto">
-        <figure><button><img width="601" height="800" src="img/furo1.jpg" alt="Equipamento içado sobre o mar durante a instalação" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="601" height="800" src="img/furo2.jpg" alt="Linha de 16 polegadas sobre o mar" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="601" height="800" src="img/furo3.jpg" alt="Montagem em campo sobre o mar" loading="lazy" decoding="async"></button></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Estrutura metálica</span><h3>Suportes de dutos na perna da plataforma BB/BE</h3>
-          <ul class="specs"><li>Nuvem de pontos RCP</li><li>Autodesk Advance Steel</li></ul></div>
-        <p>Projeto localizado na perna da plataforma BB/BE. Os suportes dos dutos são modelados conforme os existentes na nuvem de pontos “RCP”, no ambiente do Autodesk Advance Steel, programa específico para estrutura metálica.</p>
-      </div>
-      <div class="galeria">
-        <figure><button><img width="640" height="569" src="img/s79.jpg" alt="Modelo dos suportes na perna da plataforma" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="634" height="617" src="img/s-pernas1.jpg" alt="Suportes e tubulação modelados junto à perna da plataforma, sobre a nuvem de pontos" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="755" height="551" src="img/s84.jpg" alt="Plataforma metálica modelada no Advance Steel" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="625" height="698" src="img/s-pernas2.jpg" alt="Vista da estrutura metálica modelada ao lado da perna da plataforma" loading="lazy" decoding="async"></button></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Etapa 2 · Documentação técnica</span><h3>Isométricos, esquemas de montagem e desenho de estruturas</h3></div>
-        <p>Isométricos de fabricação gerados com precisão a partir do modelo 3D validado. Os esquemas de montagem são um guia visual para a equipe de campo, orientando a sequência de montagem para uma instalação ágil e segura.</p>
-      </div>
-      <div class="galeria docs">
-        <figure><button><img width="1240" height="1754" src="img/iso1.jpg" alt="Isométrico de fabricação" loading="lazy" decoding="async"></button><figcaption>Isométrico</figcaption></figure>
-        <figure><button><img width="1240" height="1754" src="img/iso2.jpg" alt="Esquema de montagem" loading="lazy" decoding="async"></button><figcaption>Esquema de montagem</figcaption></figure>
-        <figure><button><img width="744" height="1053" src="img/est1.jpg" alt="Desenho de estrutura" loading="lazy" decoding="async"></button><figcaption>Desenho de estruturas</figcaption></figure>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section class="faixa" id="clientes">
-  <div class="wrap">
-    <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>Quem confia na Arranjo</div>
-      <h2>Clientes</h2>
-    </div>
-    <div class="clientes">
-      <div><small>Cliente</small><strong>Trident Energy</strong></div>
-      <div><small>Cliente</small><strong>STEP Oil &amp; Gas</strong></div>
-      <div><small>Cliente</small><strong>Avantis</strong></div>
-      <div><small>Cliente</small><strong>STX Energia</strong></div>
-      <div class="cli-parc"><small>Parceiro de fabricação</small><strong><a href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco <span aria-hidden="true">↗</span></a></strong><p>Do escaneamento à peça fabricada. <a href="#railteco">Conheça a parceria →</a></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="faixa marinho" id="railteco">
-  <div class="wrap">
-    <div class="rt-cab">
-      <div>
-        <div class="rotulo"><span class="hachura"></span>Parceria ALT Railteco</div>
-        <h2>Arranjo <span class="rt-mais">+</span> <a class="rt-nome" href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco</a></h2>
-        <p class="rt-sub">Do escaneamento à peça fabricada</p>
-      </div>
-      <p>A parceria entre a Arranjo e a <a class="rt" href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco</a> nasceu porque uma empresa completa a outra: uma mede e projeta, a outra fabrica.</p>
-    </div>
-    <div class="rt-ponte">
-      <div class="rt-lado rt-arr">
-        <small>Mede e projeta</small>
-        <h3>Arranjo Consultoria</h3>
-        <ul>
-          <li>Levantamento de campo com Scanner a Laser</li>
-          <li>Modelagem 3D sobre a nuvem de pontos</li>
-          <li>Isométricos, spools e documentação técnica</li>
-        </ul>
-      </div>
-      <div class="rt-elo" aria-hidden="true"><span>→</span></div>
-      <div class="rt-lado rt-alt">
-        <small>Fabrica</small>
-        <h3><a href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco <span aria-hidden="true">↗</span></a></h3>
-        <ul>
-          <li>Spools de tubulação</li>
-          <li>Estruturas metálicas</li>
-          <li>Peças para Drilling e Integridade</li>
-          <li>Caldeiraria</li>
-        </ul>
-      </div>
-    </div>
-    <div class="rt-base">
-      <dl class="rt-num">
-        <div><dt>+<span class="cnt" data-n="25">25</span> anos</dt><dd>de atuação da ALT Railteco</dd></div>
-        <div><dt><span class="cnt" data-n="11">11</span> mil m²</dt><dd>de fábrica em Paraíba do Sul (RJ)</dd></div>
-        <div><dt><span class="cnt" data-n="3">3</span> setores</dt><dd>óleo e gás, metroferroviário e ferroviário</dd></div>
-      </dl>
-      <a class="btn verde" href="https://altrailteco.com/" target="_blank" rel="noopener">Visitar o site da ALT Railteco ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="faixa nevoa" id="cotacao">
-  <div class="wrap">
-    <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>Cotação</div>
-      <h2>Solicite uma cotação</h2>
-      <p>Preencha os campos essenciais. Com eles, a equipe da Arranjo consegue avaliar o escopo e preparar a sua cotação.</p>
-    </div>
-    <div class="cot">
-      <form class="form" id="fCot" novalidate>
-        <div class="f"><label for="cNome">Nome <span class="req">*</span></label><input id="cNome" autocomplete="name" required></div>
-        <div class="f"><label for="cEmp">Empresa <span class="req">*</span></label><input id="cEmp" autocomplete="organization" required></div>
-        <div class="f"><label for="cMail">E-mail <span class="req">*</span></label><input id="cMail" type="email" autocomplete="email" required></div>
-        <div class="f"><label for="cTel">Telefone</label><input id="cTel" type="tel" autocomplete="tel"></div>
-        <fieldset class="f full"><legend>Serviço <span class="req">*</span></legend>
-          <div class="checks" id="cServ">
-            <label><input type="checkbox" value="Escaneamento 3D a laser">Escaneamento 3D a laser</label>
-            <label><input type="checkbox" value="Modelagem 3D sobre nuvem de pontos">Modelagem 3D sobre nuvem de pontos</label>
-            <label><input type="checkbox" value="Simulação de montagem e verificação de interferências">Simulação de montagem e interferências</label>
-            <label><input type="checkbox" value="Isométricos e spools para fabricação">Isométricos e spools para fabricação</label>
-            <label><input type="checkbox" value="Estrutura metálica e suportes">Estrutura metálica e suportes</label>
-            <label><input type="checkbox" value="Documentação técnica">Documentação técnica</label>
-          </div>
-        </fieldset>
-        <div class="f"><label for="cLocal">Local do serviço <span class="req">*</span></label>
-          <select id="cLocal" required><option value="">Selecione</option><option>Plataforma offshore</option><option>Planta industrial</option><option>Refinaria</option><option>Pipe shop (fábrica)</option><option>Outro</option></select></div>
-        <div class="f"><label for="cCid">Cidade e estado, ou unidade</label><input id="cCid"></div>
-        <div class="f"><label for="cPorte">Tamanho aproximado</label>
-          <select id="cPorte"><option value="">Selecione</option><option>Uma linha ou trecho</option><option>Uma área ou módulo</option><option>Várias áreas ou a planta inteira</option><option>Ainda não sei</option></select></div>
-        <div class="f"><label for="cPrazo">Prazo desejado</label>
-          <select id="cPrazo"><option value="">Selecione</option><option>O quanto antes</option><option>Até 30 dias</option><option>De 30 a 90 dias</option><option>Ainda não definido</option></select></div>
-        <div class="f full"><label for="cDesc">Descreva o que você precisa <span class="req">*</span></label><textarea id="cDesc" required placeholder="Ex.: nova linha de 6&quot; entre dois equipamentos, com isométricos para fabricação."></textarea></div>
-        <label class="aceite full"><input type="checkbox" id="cAceite">Li e concordo com a <a href="#privacidade">Política de Privacidade</a> e autorizo o uso dos meus dados para responder a esta solicitação.</label>
-        <p class="erro full" id="cErro" role="alert" hidden></p>
-        <button class="btn full" type="submit" style="justify-self:start">Gerar pedido de cotação</button>
-      </form>
-      <div class="cot-lado">
-        <ol>
-          <li><span>Você preenche os campos essenciais do serviço.</span></li>
-          <li><span>O pedido é montado e enviado por e-mail para a equipe da Arranjo.</span></li>
-          <li><span>A Arranjo avalia o escopo e retorna com a cotação.</span></li>
-        </ol>
-        <div id="cotRes" hidden>
-          <h3>Pedido pronto</h3>
-          <p>Confira o resumo e envie por e-mail para <b style="color:#fff;user-select:all">contato@arranjoconsultoria.com.br</b>. Se tiver desenhos ou fotos, anexe ao e-mail.</p>
-          <textarea id="cotTxt" readonly aria-label="Resumo do pedido de cotação"></textarea>
-          <div class="acoes"><a class="btn verde" id="cotMail" href="mailto:contato@arranjoconsultoria.com.br">Enviar por e-mail</a><button class="copiar" type="button" id="cotCopiar" style="padding:10px 14px">Copiar resumo</button></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contato" id="contato">
-  <img width="1440" height="960" src="img/final.jpg" alt="" loading="lazy" decoding="async">
+<section class="cta-faixa" id="cta">
   <div class="wrap">
     <div>
-      <div class="rotulo" style="color:var(--verde)"><span class="hachura"></span>Contato</div>
+      <div class="rotulo"><span class="hachura"></span>Próximo passo</div>
       <h2>A confiabilidade que seu projeto exige.</h2>
-      <a class="btn verde" href="#cotacao" style="margin-top:24px">Solicitar cotação</a>
+      <p>Conte o que você precisa e a equipe da Arranjo prepara a sua cotação.</p>
     </div>
-    <dl>
-      <div><dt>Endereço</dt><dd><span>Macaé Trade Center, salas 108 e 109<br>R. Abílio Moreira de Miranda, 45 · Imbetiba<br>Macaé-RJ · 27915-250</span></dd></div>
-      <div><dt>E-mail</dt><dd><span>contato@arranjoconsultoria.com.br</span><button class="copiar" data-copia="contato@arranjoconsultoria.com.br">Copiar</button></dd></div>
-      <div><dt>Telefone</dt><dd><span>22 9908-5096</span><button class="copiar" data-copia="22 9908-5096">Copiar</button></dd></div>
-      <div><dt>Atendimento</dt><dd><span>Plantas em todo o Brasil</span></dd></div>
-    </dl>
+    <div class="acoes">
+      <a class="btn verde" href="contato/#cotacao">Solicitar cotação</a>
+      <a class="btn vazado claro" href="contato/">Falar com a equipe</a>
+    </div>
   </div>
 </section>
 </main>
@@ -932,6 +597,7 @@ a.rt:hover{color:var(--azul-escuro)}
   <div class="wrap">
     <a class="marca branca" href="#inicio" aria-label="Arranjo Consultoria"><svg viewBox="0 0 930 238" aria-hidden="true"><use href="#logoArr"/></svg><span class="marca-sub" aria-hidden="true">consultoria</span></a>
     <span>Engenharia de Precisão · Escaneamento 3D a Laser · Macaé-RJ · Atendimento em todo o Brasil · Parceria <a class="rt" href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco</a></span>
+    <nav class="rod-mapa" aria-label="Páginas do site"><a href="#inicio">Início</a><a href="solucao/">Solução</a><a href="tecnologia/">Tecnologia</a><a href="simulador/">Simulador</a><a href="processo/">Processo</a><a href="projetos/">Projetos</a><a href="clientes/">Clientes</a><a href="alt-railteco/">ALT Railteco</a><a href="contato/">Contato</a></nav>
     <nav class="rod-links" aria-label="Informações legais"><a href="#privacidade">Política de Privacidade</a><button type="button" id="bPrefs">Preferências de cookies</button><span>© 2026 Arranjo Consultoria</span></nav>
   </div>
 </footer>
@@ -1055,7 +721,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
   const pista=document.createElement('div');pista.id='pista';pista.setAttribute('aria-hidden','true');document.body.appendChild(pista);
   const trilha=document.createElement('div');trilha.id='trilha';trilha.setAttribute('aria-hidden','true');trilha.innerHTML='<i></i>';document.body.appendChild(trilha);
   const fill=trilha.querySelector('i');
-  const destino=document.querySelector('#contato .btn');
+  const destino=document.querySelector('#contato .btn')||document.querySelector('.cta-faixa .btn');
   const toque=matchMedia('(pointer:coarse)');
   const fundos=[...document.querySelectorAll('.offshore>img,.contato>img')];
   let P=[],gx=0,compacto=false,nativo=false,nos=[],topoB=70,docH=0,vhM=innerHeight;
@@ -1139,6 +805,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
 
 /* ---------- cotação ---------- */
 (function(){
+  if(!$('#fCot'))return;
   const EMAIL='contato@arranjoconsultoria.com.br',f=$('#fCot'),err=$('#cErro'),v=id=>$('#'+id).value.trim();
   f.addEventListener('submit',e=>{
     e.preventDefault();
@@ -1181,6 +848,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
 
 /* ---------- simulador ---------- */
 (function(){
+if(!$('#cv'))return;
 const cv=$('#cv'),cx=cv.getContext('2d'),hud=$('#hud'),painel=$('#painel');
 const reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const OBJ=[
@@ -1322,7 +990,7 @@ function pinta(){
     rota.map((r,i)=>'<tr><td>T'+(i+1)+'</td><td>'+nomes[r.eixo]+(r.eixo===1?(r.sent>0?' ↑':' ↓'):'')+'</td><td>'+mm(r.L)+' mm</td></tr>').join('')+
     '</tbody><tfoot><tr><td colspan="2">Total · '+(rota.length-1)+' curvas de 90°</td><td>'+mm(tot)+' mm</td></tr></tfoot></table>'+
     '<p class="nota">Comprimentos entre centros, sem descontar curvas. Em um projeto real, entregamos isométricos, spools e esquemas de montagem.</p>'+
-    '<a class="btn verde" href="#projetos">Ver projetos montados em campo</a>';
+    '<a class="btn verde" href="projetos/">Ver projetos montados em campo</a>';
   }
 }
 function ir(n){if(n===3&&conflitos.length)return;if(n>1&&escaneando){escaneando=false}if(n>1)scan=6.3;etapa=n;ponto=-1;suja=true;pinta()}
@@ -1380,7 +1048,7 @@ const LOCAL=[
  [/software|programa|autodesk|plant|steel/,'Nos projetos do portfólio usamos Autodesk Plant 3D para tubulação e Autodesk Advance Steel para estrutura metálica, sempre sobre a nuvem de pontos.'],
  [/cliente|quem atende/,'Entre os nossos clientes estão Trident Energy, STEP Oil & Gas, Avantis e STX Energia. Também temos parceria com a ALT Railteco, que fabrica spools e estruturas metálicas.'],
  [/benef|vantag|por que|economia|custo|seguran/,'São três ganhos principais: Alta Precisão (o arranjo projetado se encaixa na montagem, sem ajustes em campo), Redução de Custos (evitar um único erro de fabricação já paga o escaneamento) e Segurança Operacional (dados de áreas perigosas sem expor técnicos).'],
- [/projeto|25 dias|case|exemplo|offshore|plataforma/,'Um destaque é o Projeto em 25 dias: uma linha de tubulação projetada sobre a nuvem de pontos para melhorar o arranjo do manifold de válvulas de uma plataforma. Também fizemos modernizações com zero interferências, uma linha nova DN 6" XXS no Cellar Deck da P08 e um furo em linha de 16" sobre o mar. As imagens estão na seção Projetos.'],
+ [/projeto|25 dias|case|exemplo|offshore|plataforma/,'Um destaque é o Projeto em 25 dias: uma linha de tubulação projetada sobre a nuvem de pontos para melhorar o arranjo do manifold de válvulas de uma plataforma. Também fizemos modernizações com zero interferências, uma linha nova DN 6" XXS no Cellar Deck da P08 e um furo em linha de 16" sobre o mar. As imagens estão na página Projetos.'],
  [/document|isom[eé]tric|spool|desenho/,'Entregamos isométricos de fabricação gerados a partir do modelo 3D validado, esquemas de montagem para orientar a equipe de campo e desenhos de estruturas.']
 ];
 const local=q=>{q=q.toLowerCase();for(const[r,t]of LOCAL)if(r.test(q))return t;return 'Posso explicar o escaneamento 3D a laser, a simulação de montagem, prazos, os projetos realizados e como pedir uma cotação. Sobre o que você quer saber?'};
@@ -1391,7 +1059,7 @@ function digitando(){const m=document.createElement('div');m.className='m bot di
 async function escreve(b,t){b.classList.remove('dig');b.removeAttribute('aria-label');const passo=Math.max(2,Math.round(t.length/60));for(let i=passo;i<t.length+passo;i+=passo){b.textContent=t.slice(0,i);msgs.scrollTop=msgs.scrollHeight;await new Promise(ok=>setTimeout(ok,16))}}
 function bolha(t,quem){const m=document.createElement('div');m.className='m '+quem;m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m}
 function acaoRt(b){const a=document.createElement('a');a.className='acao';a.href='https://altrailteco.com/';a.target='_blank';a.rel='noopener';a.textContent='Visitar o site da ALT Railteco ↗';b.appendChild(a)}
-function acaoCot(b){const a=document.createElement('button');a.type='button';a.className='acao';a.textContent='Abrir formulário de cotação';a.onclick=()=>{abre(false);document.getElementById('cotacao').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const n=document.getElementById('cNome');if(n)n.focus({preventScroll:true})},700)};b.appendChild(a);msgs.scrollTop=msgs.scrollHeight}
+function acaoCot(b){const a=document.createElement('button');a.type='button';a.className='acao';a.textContent='Abrir formulário de cotação';a.onclick=()=>{abre(false);const ct=document.getElementById('cotacao');if(!ct){location.href=document.querySelector('.topo nav a.btn').href;return}ct.scrollIntoView({behavior:'smooth'});setTimeout(()=>{const n=document.getElementById('cNome');if(n)n.focus({preventScroll:true})},700)};b.appendChild(a);msgs.scrollTop=msgs.scrollHeight}
 async function envia(q){
   q=q.trim();if(!q||ocupado)return;ocupado=true;bolha(q,'eu');hist.push({role:'user',content:q});
   const b=digitando(),t0=performance.now();let r='',fluiu=false;

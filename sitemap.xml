@@ -7,10 +7,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/"/>
     <image:image><image:loc>https://arranjoconsultoria.com.br/og.jpg</image:loc></image:image>
-    <image:image><image:loc>https://arranjoconsultoria.com.br/img/hero.jpg</image:loc></image:image>
-    <image:image><image:loc>https://arranjoconsultoria.com.br/img/nuvem-b.jpg</image:loc></image:image>
-    <image:image><image:loc>https://arranjoconsultoria.com.br/img/mc-modelo1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://arranjoconsultoria.com.br/img/mc-campo.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://arranjoconsultoria.com.br/en/</loc>
@@ -19,5 +15,117 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/"/>
     <image:image><image:loc>https://arranjoconsultoria.com.br/og-en.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/solucao/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/solucao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/solution/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/solucao/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/en/solution/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/solucao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/solution/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/solucao/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/tecnologia/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/tecnologia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/technology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/tecnologia/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/en/technology/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/tecnologia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/technology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/tecnologia/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/simulador/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/simulador/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/simulator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/simulador/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/en/simulator/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/simulador/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/simulator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/simulador/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/processo/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/processo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/process/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/processo/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/en/process/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/processo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/process/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/processo/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/projetos/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/projetos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/projetos/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/en/projects/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/projetos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/projetos/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/clientes/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/clientes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/clients/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/clientes/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/en/clients/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/clientes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/clients/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/clientes/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/alt-railteco/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/alt-railteco/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/alt-railteco/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/alt-railteco/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/en/alt-railteco/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/alt-railteco/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/alt-railteco/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/alt-railteco/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/contato/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/contato/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/contato/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/en/contact/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/contato/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/contato/"/>
   </url>
 </urlset>

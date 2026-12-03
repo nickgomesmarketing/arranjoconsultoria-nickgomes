@@ -252,6 +252,53 @@ dialog form{text-align:right;margin-bottom:8px}
 .pv-corpo p,.pv-corpo li{color:var(--cinza);max-width:none}
 .pv-corpo ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .pv-corpo small{color:var(--cinza)}
+/* páginas: cabeçalho de cada aba */
+.pag-topo{position:relative;overflow:hidden;background:var(--marinho);color:#fff;border-bottom:2px solid var(--azul);
+  background-image:linear-gradient(rgba(95,135,236,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(95,135,236,.09) 1px,transparent 1px);background-size:36px 36px}
+.pag-topo::after{content:"";position:absolute;right:-40px;bottom:-2px;width:min(46vw,520px);height:6px;background:repeating-linear-gradient(115deg,var(--verde) 0 6px,transparent 6px 12px)}
+.pag-topo .wrap{position:relative;padding-block:clamp(36px,6vw,70px) clamp(30px,5vw,54px);display:grid;gap:12px}
+.migalhas{display:flex;flex-wrap:wrap;gap:8px;font:500 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sobre-marinho-2);margin:0;padding:0;list-style:none}
+.migalhas li+li::before{content:"/";margin-right:8px;color:var(--verde)}
+.migalhas a{color:var(--sobre-marinho-2);text-decoration:none}
+.migalhas a:hover{color:#fff}
+.migalhas [aria-current]{color:var(--verde)}
+.pag-topo h1{font-size:clamp(2.5rem,6.4vw,4.4rem);line-height:1;color:#fff}
+.pag-topo p{font-size:1.12rem;color:#C9D6F2;max-width:60ch;margin:0}
+.pag-topo+#simulador{padding-top:clamp(56px,8vw,104px)!important}
+.topo nav a[aria-current="page"]{color:var(--azul);box-shadow:inset 0 -2px 0 var(--verde)}
+.topo nav a.btn[aria-current="page"]{color:#fff;box-shadow:none}
+/* página inicial: cartões das abas */
+.abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.aba-card{display:grid;grid-template-rows:auto 1fr;background:var(--papel);border:1px solid var(--linha);border-radius:4px;overflow:hidden;color:var(--tinta);text-decoration:none;transition:transform .35s var(--sai),box-shadow .35s,border-color .35s}
+.aba-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--marinho)}
+.aba-card>div{padding:20px 22px 22px;display:grid;gap:6px;align-content:start}
+.aba-card small{font:500 .72rem var(--mono);letter-spacing:.14em;color:var(--azul)}
+.aba-card h3{font-size:1.45rem}
+.aba-card p{color:var(--cinza);font-size:.97rem}
+.aba-card span{margin-top:6px;font-weight:600;color:var(--azul)}
+.aba-card:hover,.aba-card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,22,48,.12);border-color:var(--azul)}
+.abas-cli{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:20px 22px;background:var(--marinho);color:#fff;border-radius:4px;text-decoration:none}
+.abas-cli small{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
+.abas-cli span{font:700 1.08rem var(--display);flex:1 1 280px}
+.abas-cli b{color:#fff;font-weight:600}
+.abas-cli:hover b{color:var(--verde)}
+@media(max-width:960px){.abas{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.abas{grid-template-columns:1fr}}
+/* chamada final de cada página */
+.cta-faixa{background:var(--azul);color:#fff;position:relative;overflow:hidden}
+.cta-faixa::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 22px);pointer-events:none}
+.cta-faixa .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding-block:clamp(48px,7vw,84px)}
+.cta-faixa .rotulo{color:#fff}
+.cta-faixa h2{color:#fff;max-width:20ch}
+.cta-faixa p{color:#E3EBFD;margin-top:10px}
+.cta-faixa .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.cta-faixa .btn.verde{color:var(--marinho)}
+.btn.vazado.claro{color:#fff;border-color:#fff;background:transparent}
+.btn.vazado.claro:hover{background:rgba(255,255,255,.12)}
+/* rodapé: mapa das páginas */
+.rod-mapa{display:flex;flex-wrap:wrap;gap:8px 20px;width:100%;border-top:1px solid rgba(159,176,214,.18);padding-top:16px}
+.rod-mapa a{color:var(--sobre-marinho);text-decoration:none;font-weight:500}
+.rod-mapa a:hover{color:var(--verde)}
 /* rodapé: links legais */
 .rod-links{display:flex;flex-wrap:wrap;gap:18px;width:100%;border-top:1px solid rgba(159,176,214,.18);padding-top:16px}
 .rod-links a,.rod-links button{color:var(--sobre-marinho);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -478,17 +525,17 @@ a.rt:hover{color:var(--azul-escuro)}
     <a class="marca" href="#inicio" aria-label="Arranjo Consultoria, home"><svg viewBox="0 0 930 238" aria-hidden="true"><use href="#logoArr"/></svg><span class="marca-sub" aria-hidden="true">consultoria</span></a>
     <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu">
-      <a href="#solucao">Solution</a>
-      <a href="#tecnologia">Technology</a>
-      <a href="#simulador">Simulator</a>
-      <a href="#processo">Process</a>
-      <a href="#projetos">Projects</a>
-      <a href="#clientes">Clients</a>
-      <a href="#railteco">ALT Railteco</a>
-      <a href="#contato">Contact</a>
-      <a href="#cotacao" class="btn">Request a quote</a>
+      <a href="../en/solution/">Solution</a>
+      <a href="../en/technology/">Technology</a>
+      <a href="../en/simulator/">Simulator</a>
+      <a href="../en/process/">Process</a>
+      <a href="../en/projects/">Projects</a>
+      <a href="../en/clients/">Clients</a>
+      <a href="../en/alt-railteco/">ALT Railteco</a>
+      <a href="../en/contact/">Contact</a>
+      <a href="../en/contact/#cotacao" class="btn">Request a quote</a>
     </nav>
-    <div class="idioma" role="group" aria-label="Language"><a href="/" hreflang="pt-BR" lang="pt-BR" title="Versão em português">PT</a><span aria-current="true" lang="en">EN</span></div>
+    <div class="idioma" role="group" aria-label="Language"><a href="../" hreflang="pt-BR" lang="pt-BR" title="Versão em português">PT</a><span aria-current="true" lang="en">EN</span></div>
   </div>
 </header>
 
@@ -500,8 +547,8 @@ a.rt:hover{color:var(--azul-escuro)}
       <h1>Precision <span>Engineering</span></h1>
       <p class="lead">Optimizing projects, cutting costs and eliminating risk with Arranjo Consultoria’s 3D Laser Scanning technology.</p>
       <div class="acoes">
-        <a class="btn" href="#simulador">Try a scan simulation</a>
-        <a class="btn vazado" href="#projetos">See projects</a>
+        <a class="btn" href="../en/simulator/">Try a scan simulation</a>
+        <a class="btn vazado" href="../en/projects/">See projects</a>
       </div>
       <p class="rotulo" style="margin:22px 0 0">Serving sites across Brazil</p>
     </div>
@@ -513,417 +560,35 @@ a.rt:hover{color:var(--azul-escuro)}
   </div>
 </section>
 
-<section class="faixa nevoa" id="solucao">
-  <div class="wrap duo">
-    <div class="txt">
-      <div class="rotulo"><span class="hachura"></span>What we do</div>
-      <h2>Your plant in a virtual environment, accurate to the millimeter</h2>
-      <p>With 3D Laser Scanning, we capture every physical detail of the facility and create a Digital Twin: an exact, data-rich virtual replica, ready for your project.</p>
-      <p>The result is a complete 3D model, made of millions of measurement points, that shows the “as-is” condition of your plant and serves as the basis for all planning and design.</p>
-      <p class="destaque">Decisions based on real data, not assumptions.</p>
-    </div>
-    <img width="1153" height="463" src="../img/nuvem-b.jpg" alt="Complete point cloud of an industrial unit" loading="lazy" decoding="async">
-  </div>
-</section>
-
-<section class="faixa">
-  <div class="wrap">
-    <div class="duo" style="margin-bottom:44px">
-      <div class="txt">
-        <div class="rotulo"><span class="hachura"></span>Laser Scanner</div>
-        <h2>FARO scanner: the survey that prevents rework</h2>
-      </div>
-      <div class="ilu-scan" role="img" aria-label="Illustration of a laser scanner on a tripod casting beams over the point cloud of a plant">
-        <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="sgBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10204A"/><stop offset="1" stop-color="#060D1F"/></linearGradient>
-            <pattern id="sgPt" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.3" fill="#5F87EC"/></pattern>
-            <pattern id="sgPtC" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.5" fill="#3FB5E0"/></pattern>
-            <pattern id="sgPtA" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.5" fill="#F2D83A"/></pattern>
-            <radialGradient id="sgGlow"><stop offset="0" stop-color="#29D80F" stop-opacity=".7"/><stop offset="1" stop-color="#29D80F" stop-opacity="0"/></radialGradient>
-            <linearGradient id="sgCorpo" x1="0" x2="1"><stop offset="0" stop-color="#8FA0C4"/><stop offset=".45" stop-color="#EEF2FA"/><stop offset="1" stop-color="#7F90B5"/></linearGradient>
-          </defs>
-          <rect width="800" height="450" fill="url(#sgBg)"/>
-          <polygon points="250,30 760,30 760,310 250,310" fill="url(#sgPt)" opacity=".45"/>
-          <polygon points="0,0 250,30 250,310 0,380" fill="url(#sgPt)" opacity=".28"/>
-          <polygon points="0,380 250,310 760,310 800,330 800,450 0,450" fill="url(#sgPt)" opacity=".22"/>
-          <rect x="250" y="96" width="510" height="24" fill="url(#sgPtC)" opacity=".85"/>
-          <rect x="250" y="150" width="510" height="16" fill="url(#sgPtC)" opacity=".6"/>
-          <rect x="610" y="30" width="28" height="280" fill="url(#sgPtC)" opacity=".75"/>
-          <rect x="440" y="182" width="96" height="128" rx="44" fill="url(#sgPtA)" opacity=".7"/>
-          <rect x="690" y="120" width="70" height="190" fill="url(#sgPtA)" opacity=".45"/>
-          <g class="sg-feixe" stroke="#29D80F" stroke-linecap="round">
-            <line x1="330" y1="221" x2="740" y2="106" stroke-width="1.6" opacity=".75"/>
-            <line x1="330" y1="221" x2="624" y2="60" stroke-width="1.4" opacity=".6"/>
-            <line x1="330" y1="221" x2="560" y2="158" stroke-width="1.4" opacity=".6"/>
-            <line x1="330" y1="221" x2="488" y2="236" stroke-width="1.6" opacity=".7"/>
-            <line x1="330" y1="221" x2="720" y2="250" stroke-width="1.2" opacity=".45"/>
-            <line x1="330" y1="221" x2="420" y2="60" stroke-width="1.2" opacity=".45"/>
-            <line x1="330" y1="221" x2="150" y2="120" stroke-width="1.2" opacity=".4"/>
-            <g stroke="none">
-              <circle class="sg-hit" cx="740" cy="106" r="14" fill="url(#sgGlow)"/><circle cx="740" cy="106" r="3" fill="#29D80F"/>
-              <circle class="sg-hit" cx="624" cy="60" r="12" fill="url(#sgGlow)"/><circle cx="624" cy="60" r="2.6" fill="#29D80F"/>
-              <circle class="sg-hit" cx="560" cy="158" r="12" fill="url(#sgGlow)"/><circle cx="560" cy="158" r="2.6" fill="#29D80F"/>
-              <circle class="sg-hit" cx="488" cy="236" r="14" fill="url(#sgGlow)"/><circle cx="488" cy="236" r="3" fill="#29D80F"/>
-              <circle cx="720" cy="250" r="2.4" fill="#29D80F"/><circle cx="420" cy="60" r="2.4" fill="#29D80F"/><circle cx="150" cy="120" r="2.4" fill="#29D80F"/>
-            </g>
-          </g>
-          <g stroke="#C9D4EE" stroke-width="5" stroke-linecap="round"><line x1="330" y1="264" x2="268" y2="430"/><line x1="330" y1="264" x2="394" y2="430"/><line x1="330" y1="264" x2="338" y2="440"/></g>
-          <rect x="302" y="256" width="56" height="10" rx="3" fill="#C9D4EE"/>
-          <rect x="308" y="190" width="44" height="68" rx="9" fill="url(#sgCorpo)"/>
-          <rect x="317" y="200" width="26" height="40" rx="5" fill="#0A1630"/>
-          <circle cx="330" cy="221" r="8" fill="#29D80F"/><circle cx="330" cy="221" r="18" fill="url(#sgGlow)"/>
-          <rect x="308" y="246" width="44" height="4" fill="#004FE1"/>
-          <g font-family="IBM Plex Mono, Consolas, monospace" font-size="13" fill="#C9D4EE">
-            <rect x="500" y="250" width="214" height="26" rx="4" fill="#0A1630" opacity=".85"/>
-            <text x="512" y="268">X 12.408 · Y 3.215 · Z 2.947</text>
-          </g>
-        </svg>
-      </div>
-    </div>
-    <div class="tres">
-      <div>
-        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13"/><circle cx="18" cy="18" r="5"/><path d="M18 1v8M18 27v8M1 18h8M27 18h8"/></svg>
-        <h3>High Precision</h3>
-        <p>We make sure every layout we design fits perfectly at installation. We eliminate clashes and the cost of field adjustments.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 8h28M4 8l6 22h16l6-22M12 16l6 7 6-7"/></svg>
-        <h3>Lower Costs</h3>
-        <p>Avoiding a single fabrication error or one hour of rework during installation pays for the entire scanning investment. Intelligence that saves money.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l13 5v9c0 8-5.5 13.5-13 16C10.5 30.5 5 25 5 17V8z"/><path d="M12 18l4.5 4.5L25 14"/></svg>
-        <h3>Operational Safety</h3>
-        <p>We capture data from hard-to-reach or hazardous areas without exposing technicians to unnecessary risk.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="faixa marinho" id="tecnologia">
-  <div class="wrap duo" style="align-items:start">
-    <div>
-      <div class="rotulo"><span class="hachura"></span>How it works</div>
-      <h2 style="margin-bottom:24px">The technology behind the precision</h2>
-      <ol class="passos">
-        <li><div><b>Laser beam emission</b><span>The scanner emits a safe laser beam toward a surface.</span></div></li>
-        <li><div><b>Vertical sweep</b><span>A high-speed internal mirror spins and deflects the laser beam across a vertical plane, covering the space from top to bottom.</span></div></li>
-        <li><div><b>Horizontal rotation</b><span>At the same time, the whole scanner body rotates 360° on its axis, ensuring complete coverage of the surrounding space.</span></div></li>
-        <li><div><b>Point calculation</b><span>For each of the millions of laser pulses, the sensor measures the distance precisely. The result is a “point cloud”, where every point has accurate X, Y and Z coordinates.</span></div></li>
-      </ol>
-      <div class="resultado"><b>Result</b><p>A faithful, complete 3D reconstruction of the space, the “as built”, ready to be turned into an orthogonal model for the fabrication of your project.</p></div>
-    </div>
-    <div class="mosaico">
-      <img width="879" height="578" src="../img/tec-b.jpg" alt="3D model of color-coded piping lines" loading="lazy" decoding="async">
-      <img width="1071" height="486" src="../img/tec-a.jpg" alt="Colored point clouds of a facility" loading="lazy" decoding="async">
-      <img width="571" height="560" src="../img/nuvem-a.jpg" alt="Top view of a point cloud" loading="lazy" decoding="async" style="aspect-ratio:16/9;object-fit:cover">
-    </div>
-  </div>
-</section>
-
-<section class="faixa marinho" id="simulador" style="padding-top:0">
+<section class="faixa nevoa" id="abas">
   <div class="wrap">
     <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>Try it</div>
-      <h2>Scanning and clash simulator</h2>
-      <p>Run the laser scan, design a new pipe line over the point cloud and adjust the route until there are zero clashes, just like we do on real projects.</p>
+      <div class="rotulo"><span class="hachura"></span>Get to know Arranjo</div>
+      <h2>From the field scan to the fabricated part</h2>
     </div>
-    <div class="sim">
-      <div class="sim-abas" role="tablist">
-        <button role="tab" id="aba1" aria-selected="true"><i>1</i>Scan</button>
-        <button role="tab" id="aba2" aria-selected="false"><i>2</i>Design new line</button>
-        <button role="tab" id="aba3" aria-selected="false" disabled><i>3</i>Extract isometric</button>
-      </div>
-      <div class="palco">
-        <canvas id="cv" aria-label="3D view of the point cloud. Drag to rotate."></canvas>
-        <div class="hud" id="hud"></div>
-        <div class="dica">drag to rotate · hover to read a point</div>
-      </div>
-      <div class="painel" id="painel"></div>
+    <div class="abas">
+      <a class="aba-card" href="../en/solution/"><img width="1153" height="463" src="../img/nuvem-b.jpg" alt="" loading="lazy" decoding="async"><div><small>01</small><h3>Solution</h3><p>Your plant in a virtual environment, accurate to the millimeter: Digital Twin and FARO Scanner.</p><span>Learn more →</span></div></a>
+      <a class="aba-card" href="../en/technology/"><img width="1071" height="486" src="../img/tec-a.jpg" alt="" loading="lazy" decoding="async"><div><small>02</small><h3>Technology</h3><p>How the laser scanner turns a space into a cloud of millions of points.</p><span>Learn more →</span></div></a>
+      <a class="aba-card" href="../en/simulator/"><img width="571" height="560" src="../img/nuvem-a.jpg" alt="" loading="lazy" decoding="async"><div><small>03</small><h3>Simulator</h3><p>Run a laser scan and design a line until there are zero clashes.</p><span>Try it →</span></div></a>
+      <a class="aba-card" href="../en/process/"><img width="1152" height="580" src="../img/revamp-b.jpg" alt="" loading="lazy" decoding="async"><div><small>04</small><h3>Process</h3><p>The 5 steps, from scanning to extracting the drawings for fabrication.</p><span>Learn more →</span></div></a>
+      <a class="aba-card" href="../en/projects/"><img width="1600" height="1200" src="../img/mc-campo.jpg" alt="" loading="lazy" decoding="async"><div><small>05</small><h3>Projects</h3><p>From the 3D model to field installation, on offshore platforms.</p><span>See projects →</span></div></a>
+      <a class="aba-card" href="../en/alt-railteco/"><img width="482" height="448" src="../img/cd-campo2.jpg" alt="" loading="lazy" decoding="async"><div><small>06</small><h3>ALT Railteco</h3><p>The partnership that takes a project from the scan to the fabricated part.</p><span>About the partnership →</span></div></a>
     </div>
-    <p class="nota" style="margin-top:14px;max-width:none">Educational demo with a fictional, simplified scene. A real scan generates millions of points, and the design is developed in engineering software.</p>
+    <a class="abas-cli" href="../en/clients/"><small>Clients</small><span>Trident Energy · STEP Oil &amp; Gas · Avantis · STX Energia</span><b>See clients →</b></a>
   </div>
 </section>
 
-<section class="faixa" id="processo">
-  <div class="wrap">
-    <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>From the field to fabrication</div>
-      <h2>Process flow</h2>
-    </div>
-    <ol class="fluxo">
-      <li><p>3D Scanning and Reality Capture</p><b>1</b></li>
-      <li><p>Point Cloud Processing and Scan Registration</p><b>2</b></li>
-      <li><p>Orthogonal 3D Assembly</p><b>3</b></li>
-      <li><p>Installation Simulation and Clash Detection</p><b>4</b></li>
-      <li><p>Extraction of Isometric Drawings, Steel Structure and Detailing for Fabrication</p><b>5</b></li>
-    </ol>
-  </div>
-</section>
-
-<section class="faixa nevoa" id="projetos">
-  <div class="wrap">
-    <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>Completed projects</div>
-      <h2>From the 3D model to field installation</h2>
-    </div>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Highlight</span><h3 style="font-size:1.9rem">Project in 25 days</h3></div>
-        <p>On this challenging project, we used the point cloud to design a pipe line that improves the layout of the valve manifold, as requested by the platform, to enhance operating conditions, a priority for the technical team. Staying aligned with the client this way ensures better service. The offshore crew also took part, preparing sketches of the sections that had no point cloud. It was a joint effort that led to a positive result.</p>
-      </div>
-      <div class="galeria">
-        <figure><button><img width="870" height="615" src="../img/p25-modelo.jpg" alt="3D model of the pipe line in yellow over the point cloud" loading="lazy" decoding="async"></button><figcaption>3D model</figcaption></figure>
-        <figure><button><img width="1280" height="590" src="../img/p25-campo.jpg" alt="Line installed in the field" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Field installation</figcaption></figure>
-        <figure><button><img width="1280" height="590" src="../img/p25-campo2.jpg" alt="Another view of the line installed in the field" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Field installation</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">From model to field</span><h3>Line modeled over the cloud and installed on the same route</h3></div>
-        <p>The new line was modeled as solid piping directly over the area’s point cloud, between the existing pipes and equipment. In the field, it was installed on exactly the route defined in the model.</p>
-      </div>
-      <div class="galeria mc">
-        <figure><button><img width="1549" height="689" src="../img/mc-modelo1.jpg" alt="New line in solid gray piping modeled over the colored point cloud" loading="lazy" decoding="async"></button><figcaption>3D model</figcaption></figure>
-        <figure><button><img width="1600" height="648" src="../img/mc-modelo2.jpg" alt="View of the model with the full point cloud around the new line" loading="lazy" decoding="async"></button><figcaption>3D model</figcaption></figure>
-        <figure><button><img width="1600" height="1200" src="../img/mc-campo.jpg" alt="The same line installed in the field, in white, between the existing pipes" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Stage 1 · 3D Modeling</span><h3>Revamp over the point cloud</h3></div>
-        <p>Modeling of new piping systems over the point cloud. This method uses the “As-Built” survey as the basis for the design, so clashes can be analyzed and solved before fabrication.</p>
-      </div>
-      <div class="galeria">
-        <figure><button><img width="747" height="571" src="../img/revamp-a.jpg" alt="Piping modeled over a point cloud" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="1152" height="580" src="../img/revamp-b.jpg" alt="Detail of a newly modeled line" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="831" height="651" src="../img/rev-c.jpg" alt="Elevation view of the model over the point cloud" loading="lazy" decoding="async"></button></figure>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="offshore">
-  <img width="1440" height="960" src="../img/offshore.jpg" alt="" loading="lazy" decoding="async">
-  <div class="wrap">
-    <div class="rotulo"><span class="hachura"></span>The offshore setting</div>
-    <h2>Where the margin for error is zero.</h2>
-    <p>Our precision 3D Modeling masters the complexity of Industrial Piping projects and eliminates clashes, keeping execution on budget and on schedule.</p>
-  </div>
-</section>
-
-<section class="faixa nevoa projetos-cont" aria-label="More completed projects">
-  <div class="wrap">
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">New projects</span><h3>Upgrade installed with zero clashes</h3></div>
-        <p>System upgrade in which the new piping was designed over the point cloud to route around obstructions. We also designed the supports and the structural reinforcement under the deck, welded to the existing structural members. Modeled from the point cloud, built and installed with zero clashes, to the client’s satisfaction.</p>
-      </div>
-      <div class="galeria">
-        <figure><button><img width="1029" height="534" src="../img/novo-modelo.jpg" alt="3D model of the new line in red" loading="lazy" decoding="async"></button><figcaption>3D model</figcaption></figure>
-        <figure><button><img width="719" height="503" src="../img/n70.jpg" alt="Detail of the line’s 3D model" loading="lazy" decoding="async"></button><figcaption>3D model</figcaption></figure>
-        <figure><button><img width="960" height="720" src="../img/novo-campo.jpg" alt="Line installed in the field" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
-        <figure><button><img width="800" height="600" src="../img/n69.jpg" alt="Piping installed in the field" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">New project · Cellar Deck · P08</span><h3>New line under the Cellar Deck ceiling</h3>
-          <ul class="specs"><li>DN 6" XXS</li><li>Flanges CL-1500</li><li>Autodesk Plant 3D</li></ul></div>
-        <p>This line did not exist in the point cloud. It is a new project under the Cellar Deck ceiling, a DN 6" XXS pipe with CL-1500 flanges, designed with the help of the point cloud to avoid clashes; we even took the flange bolt orientation from it. A flexibility analysis was also performed, and every support followed its guidance. The project was developed in Autodesk Plant 3D.</p>
-      </div>
-      <div class="galeria g3">
-        <figure><button><img width="610" height="418" src="../img/n75.jpg" alt="Photos of the line’s spools installed on the Cellar Deck" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Spools 1 to 6</figcaption></figure>
-        <figure><button><img width="482" height="448" src="../img/cd-campo2.jpg" alt="New line installed under the Cellar Deck ceiling, with scaffolding and the sea in the background" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
-        <figure><button><img width="481" height="363" src="../img/cd-campo5.jpg" alt="Vertical run of the line going down the side of the platform, over the sea" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
-        <figure><button><img width="268" height="201" src="../img/cd-campo1.jpg" alt="Elbow of the new line over the Cellar Deck grating" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
-        <figure><button><img width="435" height="326" src="../img/cd-campo3.jpg" alt="CL-1500 flange and elbow during installation, held by a chain hoist" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installation</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">New project</span><h3>Flanged section: from the 3D model to installation</h3></div>
-        <p>The section was modeled over the point cloud, with valves, flanges and supports, and installed in the field according to the 3D model.</p>
-      </div>
-      <div class="galeria duas">
-        <figure><button><img width="743" height="733" src="../img/flange-modelo.jpg" alt="3D model of the section with valves and flanges over the point cloud" loading="lazy" decoding="async"></button><figcaption>3D model</figcaption></figure>
-        <figure><button><img width="434" height="325" src="../img/cd-campo4.jpg" alt="The same section with flange and elbow installed in the field" loading="lazy" decoding="async"></button><figcaption class="campo-tag">Installed in the field</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Field installation</span><h3>Hot tap on a 16" line over the sea</h3></div>
-        <p>Our 3D modeling process makes piping installation in the field reliable.</p>
-      </div>
-      <div class="galeria alto">
-        <figure><button><img width="601" height="800" src="../img/furo1.jpg" alt="Equipment lifted over the sea during installation" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="601" height="800" src="../img/furo2.jpg" alt="16-inch line over the sea" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="601" height="800" src="../img/furo3.jpg" alt="Field installation over the sea" loading="lazy" decoding="async"></button></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Steel structure</span><h3>Pipeline supports on the BB/BE platform leg</h3>
-          <ul class="specs"><li>RCP point cloud</li><li>Autodesk Advance Steel</li></ul></div>
-        <p>Project on the leg of the BB/BE platform. The pipeline supports are modeled to match the existing ones in the “RCP” point cloud, in Autodesk Advance Steel, software dedicated to steel structures.</p>
-      </div>
-      <div class="galeria">
-        <figure><button><img width="640" height="569" src="../img/s79.jpg" alt="Model of the supports on the platform leg" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="634" height="617" src="../img/s-pernas1.jpg" alt="Supports and piping modeled next to the platform leg, over the point cloud" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="755" height="551" src="../img/s84.jpg" alt="Steel platform modeled in Advance Steel" loading="lazy" decoding="async"></button></figure>
-        <figure><button><img width="625" height="698" src="../img/s-pernas2.jpg" alt="View of the steel structure modeled beside the platform leg" loading="lazy" decoding="async"></button></figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-cab">
-        <div><span class="tag">Stage 2 · Technical documentation</span><h3>Isometrics, installation sketches and structural drawings</h3></div>
-        <p>Fabrication isometrics generated precisely from the validated 3D model. Installation sketches are a visual guide for the field crew, setting out the assembly sequence for a fast, safe installation.</p>
-      </div>
-      <div class="galeria docs">
-        <figure><button><img width="1240" height="1754" src="../img/iso1.jpg" alt="Fabrication isometric" loading="lazy" decoding="async"></button><figcaption>Isometric</figcaption></figure>
-        <figure><button><img width="1240" height="1754" src="../img/iso2.jpg" alt="Installation sketch" loading="lazy" decoding="async"></button><figcaption>Installation sketch</figcaption></figure>
-        <figure><button><img width="744" height="1053" src="../img/est1.jpg" alt="Structural drawing" loading="lazy" decoding="async"></button><figcaption>Structural drawings</figcaption></figure>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section class="faixa" id="clientes">
-  <div class="wrap">
-    <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>Who trusts Arranjo</div>
-      <h2>Clients</h2>
-    </div>
-    <div class="clientes">
-      <div><small>Client</small><strong>Trident Energy</strong></div>
-      <div><small>Client</small><strong>STEP Oil &amp; Gas</strong></div>
-      <div><small>Client</small><strong>Avantis</strong></div>
-      <div><small>Client</small><strong>STX Energia</strong></div>
-      <div class="cli-parc"><small>Fabrication partner</small><strong><a href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco <span aria-hidden="true">↗</span></a></strong><p>From the scan to the fabricated part. <a href="#railteco">About the partnership →</a></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="faixa marinho" id="railteco">
-  <div class="wrap">
-    <div class="rt-cab">
-      <div>
-        <div class="rotulo"><span class="hachura"></span>ALT Railteco partnership</div>
-        <h2>Arranjo <span class="rt-mais">+</span> <a class="rt-nome" href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco</a></h2>
-        <p class="rt-sub">From the scan to the fabricated part</p>
-      </div>
-      <p>The partnership between Arranjo and <a class="rt" href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco</a> exists because each company completes the other: one measures and designs, the other fabricates.</p>
-    </div>
-    <div class="rt-ponte">
-      <div class="rt-lado rt-arr">
-        <small>Measures and designs</small>
-        <h3>Arranjo Consultoria</h3>
-        <ul>
-          <li>Field survey with Laser Scanner</li>
-          <li>3D modeling over the point cloud</li>
-          <li>Isometrics, spools and technical documentation</li>
-        </ul>
-      </div>
-      <div class="rt-elo" aria-hidden="true"><span>→</span></div>
-      <div class="rt-lado rt-alt">
-        <small>Fabricates</small>
-        <h3><a href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco <span aria-hidden="true">↗</span></a></h3>
-        <ul>
-          <li>Pipe spools</li>
-          <li>Steel structures</li>
-          <li>Parts for Drilling and Integrity</li>
-          <li>Heavy metalwork</li>
-        </ul>
-      </div>
-    </div>
-    <div class="rt-base">
-      <dl class="rt-num">
-        <div><dt>+<span class="cnt" data-n="25">25</span> years</dt><dd>of ALT Railteco experience</dd></div>
-        <div><dt><span class="cnt" data-n="11">11</span> thousand m²</dt><dd>of factory in Paraíba do Sul (RJ)</dd></div>
-        <div><dt><span class="cnt" data-n="3">3</span> sectors</dt><dd>oil and gas, metro and railway</dd></div>
-      </dl>
-      <a class="btn verde" href="https://altrailteco.com/" target="_blank" rel="noopener">Visit the ALT Railteco website ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="faixa nevoa" id="cotacao">
-  <div class="wrap">
-    <div class="cab">
-      <div class="rotulo"><span class="hachura"></span>Quote</div>
-      <h2>Request a quote</h2>
-      <p>Fill in the essential fields. With them, the Arranjo team can assess the scope and prepare your quote.</p>
-    </div>
-    <div class="cot">
-      <form class="form" id="fCot" novalidate>
-        <div class="f"><label for="cNome">Name <span class="req">*</span></label><input id="cNome" autocomplete="name" required></div>
-        <div class="f"><label for="cEmp">Company <span class="req">*</span></label><input id="cEmp" autocomplete="organization" required></div>
-        <div class="f"><label for="cMail">Email <span class="req">*</span></label><input id="cMail" type="email" autocomplete="email" required></div>
-        <div class="f"><label for="cTel">Phone</label><input id="cTel" type="tel" autocomplete="tel"></div>
-        <fieldset class="f full"><legend>Service <span class="req">*</span></legend>
-          <div class="checks" id="cServ">
-            <label><input type="checkbox" value="3D laser scanning">3D laser scanning</label>
-            <label><input type="checkbox" value="3D modeling over point cloud">3D modeling over point cloud</label>
-            <label><input type="checkbox" value="Installation simulation and clash detection">Installation simulation and clash detection</label>
-            <label><input type="checkbox" value="Isometrics and spools for fabrication">Isometrics and spools for fabrication</label>
-            <label><input type="checkbox" value="Steel structure and supports">Steel structure and supports</label>
-            <label><input type="checkbox" value="Technical documentation">Technical documentation</label>
-          </div>
-        </fieldset>
-        <div class="f"><label for="cLocal">Service location <span class="req">*</span></label>
-          <select id="cLocal" required><option value="">Select</option><option>Offshore platform</option><option>Industrial plant</option><option>Refinery</option><option>Pipe shop (fabrication yard)</option><option>Other</option></select></div>
-        <div class="f"><label for="cCid">City and state, or site</label><input id="cCid"></div>
-        <div class="f"><label for="cPorte">Approximate size</label>
-          <select id="cPorte"><option value="">Select</option><option>One line or section</option><option>One area or module</option><option>Several areas or the whole plant</option><option>Not sure yet</option></select></div>
-        <div class="f"><label for="cPrazo">Desired timeline</label>
-          <select id="cPrazo"><option value="">Select</option><option>As soon as possible</option><option>Within 30 days</option><option>30 to 90 days</option><option>Not defined yet</option></select></div>
-        <div class="f full"><label for="cDesc">Describe what you need <span class="req">*</span></label><textarea id="cDesc" required placeholder="E.g.: new 6&quot; line between two pieces of equipment, with fabrication isometrics."></textarea></div>
-        <label class="aceite full"><input type="checkbox" id="cAceite">I have read and agree to the <a href="#privacidade">Privacy Policy</a> and authorize the use of my data to respond to this request.</label>
-        <p class="erro full" id="cErro" role="alert" hidden></p>
-        <button class="btn full" type="submit" style="justify-self:start">Create quote request</button>
-      </form>
-      <div class="cot-lado">
-        <ol>
-          <li><span>You fill in the essential details of the service.</span></li>
-          <li><span>The request is put together and emailed to the Arranjo team.</span></li>
-          <li><span>Arranjo assesses the scope and replies with a quote.</span></li>
-        </ol>
-        <div id="cotRes" hidden>
-          <h3>Request ready</h3>
-          <p>Check the summary and email it to <b style="color:#fff;user-select:all">contato@arranjoconsultoria.com.br</b>. If you have drawings or photos, attach them to the email.</p>
-          <textarea id="cotTxt" readonly aria-label="Quote request summary"></textarea>
-          <div class="acoes"><a class="btn verde" id="cotMail" href="mailto:contato@arranjoconsultoria.com.br">Send by email</a><button class="copiar" type="button" id="cotCopiar" style="padding:10px 14px">Copy summary</button></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contato" id="contato">
-  <img width="1440" height="960" src="../img/final.jpg" alt="" loading="lazy" decoding="async">
+<section class="cta-faixa" id="cta">
   <div class="wrap">
     <div>
-      <div class="rotulo" style="color:var(--verde)"><span class="hachura"></span>Contact</div>
+      <div class="rotulo"><span class="hachura"></span>Next step</div>
       <h2>The reliability your project demands.</h2>
-      <a class="btn verde" href="#cotacao" style="margin-top:24px">Request a quote</a>
+      <p>Tell us what you need and the Arranjo team will prepare your quote.</p>
     </div>
-    <dl>
-      <div><dt>Address</dt><dd><span>Macaé Trade Center, rooms 108 and 109<br>R. Abílio Moreira de Miranda, 45 · Imbetiba<br>Macaé-RJ · 27915-250 · Brazil</span></dd></div>
-      <div><dt>Email</dt><dd><span>contato@arranjoconsultoria.com.br</span><button class="copiar" data-copia="contato@arranjoconsultoria.com.br">Copy</button></dd></div>
-      <div><dt>Phone</dt><dd><span>+55 22 9908-5096</span><button class="copiar" data-copia="+55 22 9908-5096">Copy</button></dd></div>
-      <div><dt>Coverage</dt><dd><span>Plants across Brazil</span></dd></div>
-    </dl>
+    <div class="acoes">
+      <a class="btn verde" href="../en/contact/#cotacao">Request a quote</a>
+      <a class="btn vazado claro" href="../en/contact/">Talk to the team</a>
+    </div>
   </div>
 </section>
 </main>
@@ -932,6 +597,7 @@ a.rt:hover{color:var(--azul-escuro)}
   <div class="wrap">
     <a class="marca branca" href="#inicio" aria-label="Arranjo Consultoria"><svg viewBox="0 0 930 238" aria-hidden="true"><use href="#logoArr"/></svg><span class="marca-sub" aria-hidden="true">consultoria</span></a>
     <span>Precision Engineering · 3D Laser Scanning · Macaé-RJ, Brazil · Serving sites across Brazil · Partner: <a class="rt" href="https://altrailteco.com/" target="_blank" rel="noopener">ALT Railteco</a></span>
+    <nav class="rod-mapa" aria-label="Site pages"><a href="#inicio">Home</a><a href="../en/solution/">Solution</a><a href="../en/technology/">Technology</a><a href="../en/simulator/">Simulator</a><a href="../en/process/">Process</a><a href="../en/projects/">Projects</a><a href="../en/clients/">Clients</a><a href="../en/alt-railteco/">ALT Railteco</a><a href="../en/contact/">Contact</a></nav>
     <nav class="rod-links" aria-label="Legal information"><a href="#privacidade">Privacy Policy</a><button type="button" id="bPrefs">Cookie preferences</button><span>© 2026 Arranjo Consultoria</span></nav>
   </div>
 </footer>
@@ -1055,7 +721,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
   const pista=document.createElement('div');pista.id='pista';pista.setAttribute('aria-hidden','true');document.body.appendChild(pista);
   const trilha=document.createElement('div');trilha.id='trilha';trilha.setAttribute('aria-hidden','true');trilha.innerHTML='<i></i>';document.body.appendChild(trilha);
   const fill=trilha.querySelector('i');
-  const destino=document.querySelector('#contato .btn');
+  const destino=document.querySelector('#contato .btn')||document.querySelector('.cta-faixa .btn');
   const toque=matchMedia('(pointer:coarse)');
   const fundos=[...document.querySelectorAll('.offshore>img,.contato>img')];
   let P=[],gx=0,compacto=false,nativo=false,nos=[],topoB=70,docH=0,vhM=innerHeight;
@@ -1139,6 +805,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
 
 /* ---------- cotação ---------- */
 (function(){
+  if(!$('#fCot'))return;
   const EMAIL='contato@arranjoconsultoria.com.br',f=$('#fCot'),err=$('#cErro'),v=id=>$('#'+id).value.trim();
   f.addEventListener('submit',e=>{
     e.preventDefault();
@@ -1181,6 +848,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
 
 /* ---------- simulador ---------- */
 (function(){
+if(!$('#cv'))return;
 const cv=$('#cv'),cx=cv.getContext('2d'),hud=$('#hud'),painel=$('#painel');
 const reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const OBJ=[
@@ -1322,7 +990,7 @@ function pinta(){
     rota.map((r,i)=>'<tr><td>T'+(i+1)+'</td><td>'+nomes[r.eixo]+(r.eixo===1?(r.sent>0?' ↑':' ↓'):'')+'</td><td>'+mm(r.L)+' mm</td></tr>').join('')+
     '</tbody><tfoot><tr><td colspan="2">Total · '+(rota.length-1)+' 90° elbows</td><td>'+mm(tot)+' mm</td></tr></tfoot></table>'+
     '<p class="nota">Center-to-center lengths, without deducting elbows. On a real project, we deliver isometrics, spools and installation sketches.</p>'+
-    '<a class="btn verde" href="#projetos">See projects installed in the field</a>';
+    '<a class="btn verde" href="../en/projects/">See projects installed in the field</a>';
   }
 }
 function ir(n){if(n===3&&conflitos.length)return;if(n>1&&escaneando){escaneando=false}if(n>1)scan=6.3;etapa=n;ponto=-1;suja=true;pinta()}
@@ -1380,7 +1048,7 @@ const LOCAL=[
  [/software|program|autodesk|plant 3d|steel/,'In our portfolio projects we use Autodesk Plant 3D for piping and Autodesk Advance Steel for steel structures, always over the point cloud.'],
  [/client|customer|who do you/,'Our clients include Trident Energy, STEP Oil & Gas, Avantis and STX Energia. We also partner with ALT Railteco, which fabricates spools and steel structures.'],
  [/benefit|advantage|why|saving|safety|safe/,'There are three main gains: High Precision (the designed layout fits at installation, with no field adjustments), Lower Costs (avoiding a single fabrication error already pays for the scan) and Operational Safety (data from hazardous areas without exposing technicians).'],
- [/project|25 days|case|example|offshore|platform/,'One highlight is the Project in 25 days: a pipe line designed over the point cloud to improve the valve manifold layout of a platform. We have also delivered upgrades with zero clashes, a new DN 6" XXS line on the P08 Cellar Deck and a hot tap on a 16" line over the sea. The images are in the Projects section.'],
+ [/project|25 days|case|example|offshore|platform/,'One highlight is the Project in 25 days: a pipe line designed over the point cloud to improve the valve manifold layout of a platform. We have also delivered upgrades with zero clashes, a new DN 6" XXS line on the P08 Cellar Deck and a hot tap on a 16" line over the sea. The images are on the Projects page.'],
  [/document|isometric|spool|drawing/,'We deliver fabrication isometrics generated from the validated 3D model, installation sketches to guide the field crew and structural drawings.']
 ];
 const local=q=>{q=q.toLowerCase();for(const[r,t]of LOCAL)if(r.test(q))return t;return 'I can explain 3D laser scanning, installation simulation, timelines, our completed projects and how to request a quote. What would you like to know?'};
@@ -1391,7 +1059,7 @@ function digitando(){const m=document.createElement('div');m.className='m bot di
 async function escreve(b,t){b.classList.remove('dig');b.removeAttribute('aria-label');const passo=Math.max(2,Math.round(t.length/60));for(let i=passo;i<t.length+passo;i+=passo){b.textContent=t.slice(0,i);msgs.scrollTop=msgs.scrollHeight;await new Promise(ok=>setTimeout(ok,16))}}
 function bolha(t,quem){const m=document.createElement('div');m.className='m '+quem;m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m}
 function acaoRt(b){const a=document.createElement('a');a.className='acao';a.href='https://altrailteco.com/';a.target='_blank';a.rel='noopener';a.textContent='Visit the ALT Railteco website ↗';b.appendChild(a)}
-function acaoCot(b){const a=document.createElement('button');a.type='button';a.className='acao';a.textContent='Open the quote form';a.onclick=()=>{abre(false);document.getElementById('cotacao').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const n=document.getElementById('cNome');if(n)n.focus({preventScroll:true})},700)};b.appendChild(a);msgs.scrollTop=msgs.scrollHeight}
+function acaoCot(b){const a=document.createElement('button');a.type='button';a.className='acao';a.textContent='Open the quote form';a.onclick=()=>{abre(false);const ct=document.getElementById('cotacao');if(!ct){location.href=document.querySelector('.topo nav a.btn').href;return}ct.scrollIntoView({behavior:'smooth'});setTimeout(()=>{const n=document.getElementById('cNome');if(n)n.focus({preventScroll:true})},700)};b.appendChild(a);msgs.scrollTop=msgs.scrollHeight}
 async function envia(q){
   q=q.trim();if(!q||ocupado)return;ocupado=true;bolha(q,'eu');hist.push({role:'user',content:q});
   const b=digitando(),t0=performance.now();let r='',fluiu=false;
