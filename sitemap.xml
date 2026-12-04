@@ -87,6 +87,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/projetos/"/>
   </url>
   <url>
+    <loc>https://arranjoconsultoria.com.br/flexibilidade/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/flexibilidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/flexibility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/flexibilidade/"/>
+  </url>
+  <url>
+    <loc>https://arranjoconsultoria.com.br/en/flexibility/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/flexibilidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arranjoconsultoria.com.br/en/flexibility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arranjoconsultoria.com.br/flexibilidade/"/>
+  </url>
+  <url>
     <loc>https://arranjoconsultoria.com.br/clientes/</loc>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://arranjoconsultoria.com.br/clientes/"/>

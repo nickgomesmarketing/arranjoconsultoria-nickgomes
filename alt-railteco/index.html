@@ -94,7 +94,7 @@ a{color:var(--azul)}
 .idioma>*{font:600 .74rem/1 var(--mono);letter-spacing:.08em;padding:8px 9px;text-decoration:none;color:var(--tinta)}
 .idioma span{background:var(--tinta);color:#fff}
 .idioma a:hover{color:var(--azul);background:var(--nevoa)}
-@media(min-width:1181px){.topo .wrap{gap:16px}.topo nav{gap:14px}.topo nav a{font-size:.88rem}.topo nav .btn{padding-inline:14px}}
+@media(min-width:1181px){.topo .wrap{gap:12px}.topo nav{gap:11px}.topo nav a{font-size:.86rem}.topo nav .btn{padding-inline:13px}}
 #menuBtn{display:none;margin-left:auto;font:600 .95rem var(--texto);background:none;border:2px solid var(--linha);border-radius:4px;padding:8px 14px;color:var(--tinta);cursor:pointer}
 @media(max-width:1180px){
   #menuBtn{display:block}
@@ -261,7 +261,8 @@ main>#simulador:first-child{padding-top:clamp(56px,8vw,104px)!important}
 .topo nav a[aria-current="page"]{color:var(--azul);box-shadow:inset 0 -2px 0 var(--verde)}
 .topo nav a.btn[aria-current="page"]{color:#fff;box-shadow:none}
 /* página inicial: cartões das abas */
-.abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.abas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.aba-card img.claro{object-fit:contain;background:#fff;padding:10px}
 .aba-card{display:grid;grid-template-rows:auto 1fr;background:var(--papel);border:1px solid var(--linha);border-radius:4px;overflow:hidden;color:var(--tinta);text-decoration:none;transition:transform .35s var(--sai),box-shadow .35s,border-color .35s}
 .aba-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--marinho)}
 .aba-card>div{padding:20px 22px 22px;display:grid;gap:6px;align-content:start}
@@ -275,6 +276,7 @@ main>#simulador:first-child{padding-top:clamp(56px,8vw,104px)!important}
 .abas-cli span{font:700 1.08rem var(--display);flex:1 1 280px}
 .abas-cli b{color:#fff;font-weight:600}
 .abas-cli:hover b{color:var(--verde)}
+@media(max-width:1100px){.abas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:960px){.abas{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.abas{grid-template-columns:1fr}}
 /* chamada final de cada página */
@@ -330,6 +332,17 @@ main>#simulador:first-child{padding-top:clamp(56px,8vw,104px)!important}
 .prova span{font-weight:600;color:var(--azul)}
 .prova a:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,22,48,.1);border-top-color:var(--verde)}
 @media(max-width:900px){.atua,.prova{grid-template-columns:1fr}}
+/* flexibilidade */
+.flex-larga{margin:clamp(44px,6vw,80px) 0;background:#fff;border:1px solid var(--linha);border-radius:4px;overflow:hidden}
+.flex-larga img{width:100%;height:auto;padding:clamp(12px,3vw,28px)}
+.flex-larga figcaption{padding:18px clamp(16px,3vw,28px) 22px;border-top:1px solid var(--linha);color:var(--cinza);font-size:1rem;line-height:1.65}
+.flex-larga figcaption b{color:var(--tinta)}
+.entregas.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.entregas.quatro{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.entregas.quatro{grid-template-columns:1fr}}
+.flex-caso{display:grid;gap:22px;max-width:820px;padding:clamp(24px,4vw,36px);background:var(--papel);border:1px solid var(--linha);border-left:4px solid var(--verde);border-radius:4px}
+.flex-caso p{font-size:1.1rem;line-height:1.7;color:var(--tinta)}
+.flex-links{display:flex;flex-wrap:wrap;gap:12px}
 /* rodapé: links legais */
 .rod-links{display:flex;flex-wrap:wrap;gap:18px}
 .rod-links a,.rod-links button{color:var(--sobre-marinho);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -585,6 +598,7 @@ a.rt:hover{color:var(--azul-escuro)}
       <a href="../simulador/">Simulador</a>
       <a href="../processo/">Processo</a>
       <a href="../projetos/">Projetos</a>
+      <a href="../flexibilidade/">Flexibilidade</a>
       <a href="../clientes/">Clientes</a>
       <a href="#railteco" aria-current="page">ALT Railteco</a>
       <a href="../contato/">Contato</a>
@@ -754,7 +768,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
   document.querySelectorAll('.faixa .wrap>*,.offshore .wrap>*,.contato .wrap>*').forEach(el=>{
     if(el.classList.contains('cab'))[...el.children].forEach(c=>{if(c.tagName!=='H2')alvos.add(c)});
     else alvos.add(el)});
-  document.querySelectorAll('.tres>div,.clientes>div,.fluxo li,.etapa,.entrega,.atua>div,.prova>a,.passos li,.mosaico img,.galeria figure,.proj-cab,.rt-lado,.rt-num>div,.ilu-scan,.duo>img').forEach(el=>alvos.add(el));
+  document.querySelectorAll('.tres>div,.clientes>div,.fluxo li,.etapa,.entrega,.atua>div,.flex-larga,.flex-caso,.prova>a,.passos li,.mosaico img,.galeria figure,.proj-cab,.rt-lado,.rt-num>div,.ilu-scan,.duo>img').forEach(el=>alvos.add(el));
   alvos.forEach(el=>{
     if(vis(el)||el.closest('.palavras'))return;
     const pai=el.parentElement;
@@ -1094,6 +1108,7 @@ FATOS DA EMPRESA
 - Escaneamento em fábrica: além de plataformas e plantas, o escaneamento também pode ser feito no pipe shop (fábrica).
 - Etapas de entrega: Etapa 1 Modelagem 3D (novos sistemas de tubulação modelados sobre a nuvem de pontos, usando o levantamento As-Built para resolver interferências antes da fabricação); Etapa 2 Documentação Técnica (isométricos de fabricação, esquemas de montagem para a equipe de campo, desenho de estruturas) Depois vem a montagem em campo, conforme o modelo.
 - Projetos: "Projeto em 25 dias" (linha de tubulação projetada sobre a nuvem de pontos para melhorar o arranjo do manifold de válvulas, conforme orientação da plataforma; a equipe de bordo ajudou com croquis dos trechos sem nuvem de pontos). Linha modelada sobre a nuvem e montada em campo no mesmo traçado. Modernização de sistema com suportes e reforço estrutural sob o piso, montada com zero interferências. Linha nova no teto do Cellar Deck da P08, tubo DN 6" XXS, flanges CL-1500, com análise de flexibilidade, feita no Autodesk Plant 3D. Suportes de dutos na perna da plataforma BB/BE, modelados no Autodesk Advance Steel. Furo em linha de 16" sobre o mar. Trecho com válvulas e flanges modelado sobre a nuvem de pontos e montado em campo conforme o modelo.
+- Flexibilidade: o site tem a página Flexibilidade. Toda tubulação dilata e contrai com a temperatura; a análise de flexibilidade verifica tensões, cargas nos suportes, esforços nos bocais e deslocamentos. Arranjos flexíveis: espacial, com loop, em L e em U; juntas de expansão quando o traçado não basta. A Arranjo faz a análise quando o projeto exige e ela orienta o posicionamento dos suportes, como na linha nova do Cellar Deck da P08.
 - Softwares citados: Autodesk Plant 3D (tubulação) e Autodesk Advance Steel (estrutura metálica). Nuvem de pontos em formato RCP.
 - Clientes: Trident Energy, STEP Oil & Gas, Avantis e STX Energia.
 - Parceria: ALT Railteco (site https://altrailteco.com/), metalúrgica com mais de 25 anos, fábrica de 11 mil m² em Paraíba do Sul (RJ), atende óleo e gás, metroferroviário e ferroviário. A Arranjo faz o levantamento de campo com Scanner a Laser e a documentação técnica; a ALT Railteco fabrica peças para Drilling e Integridade / caldeiraria, como spools de tubulação e estruturas metálicas. Uma empresa completa a outra.
@@ -1113,6 +1128,7 @@ const LOCAL=[
  [/g[eê]meo|digital|as-?is/,'O Gêmeo Digital é uma réplica virtual exata da sua instalação, rica em dados, criada a partir do Escaneamento 3D a Laser. Ele serve de base para todo o planejamento e projeto.'],
  [/funciona|laser|scanner|faro|tecnologia/,'Usamos Laser Scanner FARO. Ele emite um feixe de laser seguro, um espelho interno varre o plano vertical e o corpo gira 360°. Para cada pulso o sensor mede a distância, formando a nuvem de pontos.'],
  [/processo|etapa|fluxo|passo/,'O fluxo tem 5 passos: 1) Escaneamento 3D e Captura da Realidade; 2) Processamento da Nuvem de Pontos e União das Cenas; 3) Montagem 3D Ortogonal; 4) Simulação de Montagem e Verificação de Interferências; 5) Extração dos Desenhos Isométricos, de Estrutura Metálica e Detalhamento para Fabricação.'],
+ [/flexib|dilata|junta de expans|loop/,'Toda tubulação dilata e contrai com a temperatura. A análise de flexibilidade verifica tensões, cargas nos suportes, esforços nos bocais e deslocamentos da linha. Quando o projeto exige, a Arranjo faz essa análise e ela orienta o posicionamento dos suportes, como na linha nova do Cellar Deck da P08. Veja a página Flexibilidade.'],
  [/software|programa|autodesk|plant|steel/,'Nos projetos do portfólio usamos Autodesk Plant 3D para tubulação e Autodesk Advance Steel para estrutura metálica, sempre sobre a nuvem de pontos.'],
  [/cliente|quem atende/,'Entre os nossos clientes estão Trident Energy, STEP Oil & Gas, Avantis e STX Energia. Também temos parceria com a ALT Railteco, que fabrica spools e estruturas metálicas.'],
  [/benef|vantag|por que|economia|custo|seguran/,'São três ganhos principais: Alta Precisão (o arranjo projetado se encaixa na montagem, sem ajustes em campo), Redução de Custos (evitar um único erro de fabricação já paga o escaneamento) e Segurança Operacional (dados de áreas perigosas sem expor técnicos).'],
