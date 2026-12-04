@@ -288,6 +288,48 @@ main>#simulador:first-child{padding-top:clamp(56px,8vw,104px)!important}
 .cta-faixa .btn.verde{color:var(--marinho)}
 .btn.vazado.claro{color:#fff;border-color:#fff;background:transparent}
 .btn.vazado.claro:hover{background:rgba(255,255,255,.12)}
+/* processo: etapas e entregáveis */
+.etapas{display:grid;gap:clamp(44px,6vw,80px)}
+.etapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.etapa:nth-child(even) .etapa-img{order:2}
+.etapa-img{position:relative;margin:0;border-radius:4px;overflow:hidden;background:var(--marinho);aspect-ratio:4/3;box-shadow:0 18px 44px rgba(10,22,48,.12)}
+.etapa-img img{width:100%;height:100%;object-fit:cover}
+.etapa-img.doc{background:#fff;border:1px solid var(--linha)}
+.etapa-img.doc img{object-fit:contain;padding:14px}
+.etapa-img b{position:absolute;left:0;top:0;min-width:58px;text-align:center;font:800 1.4rem var(--display);color:#fff;background:var(--azul);padding:12px 16px}
+.etapa:last-child .etapa-img b{background:var(--verde);color:var(--marinho)}
+.etapa small{font:500 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--azul)}
+.etapa h3{font-size:clamp(1.4rem,2.4vw,1.9rem);margin:10px 0 12px}
+.etapa p{color:var(--cinza);font-size:1.04rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{font:500 .78rem var(--mono);letter-spacing:.04em;padding:7px 11px;border:1px solid var(--linha);border-left:3px solid var(--verde);border-radius:3px;background:var(--papel);color:var(--tinta)}
+.etapa .mais{display:inline-block;margin-top:18px;font-weight:600;color:var(--azul)}
+.entregas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(159,176,214,.2);border:1px solid rgba(159,176,214,.2)}
+.entrega{background:var(--marinho);padding:30px 28px;display:grid;gap:10px;align-content:start}
+.entrega svg{width:36px;height:36px;fill:none;stroke:var(--verde);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.entrega h3{color:#fff;font-size:1.2rem}
+.faixa.marinho .entrega p{color:var(--sobre-marinho-2);font-size:.96rem}
+@media(max-width:820px){.etapa{grid-template-columns:1fr}.etapa:nth-child(even) .etapa-img{order:0}}
+@media(max-width:900px){.entregas{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.entregas{grid-template-columns:1fr}}
+/* clientes: logos, onde atuamos, resultados */
+.cli-intro{color:var(--cinza);font-size:1.08rem;max-width:60ch;margin-top:12px}
+.clientes .cli{gap:10px}
+.cli-logo{height:96px;display:flex;align-items:center;margin-bottom:8px}
+.cli-logo img{max-height:76px;max-width:100%;width:auto;object-fit:contain}
+.clientes .cli strong{font-size:1.25rem}
+.atua{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.atua>div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;overflow:hidden}
+.atua img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--marinho)}
+.atua h3{font-size:1.35rem;margin:20px 22px 6px}
+.atua p{color:var(--cinza);margin:0 22px 24px}
+.prova{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.prova a{display:grid;gap:10px;align-content:start;padding:30px 28px;border:1px solid var(--linha);border-top:4px solid var(--azul);border-radius:4px;text-decoration:none;color:var(--tinta);background:var(--papel);transition:transform .35s var(--sai),box-shadow .35s,border-color .35s}
+.prova b{font:800 clamp(2rem,4vw,2.8rem)/1 var(--display);color:var(--azul)}
+.prova p{color:var(--cinza)}
+.prova span{font-weight:600;color:var(--azul)}
+.prova a:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,22,48,.1);border-top-color:var(--verde)}
+@media(max-width:900px){.atua,.prova{grid-template-columns:1fr}}
 /* rodapé: links legais */
 .rod-links{display:flex;flex-wrap:wrap;gap:18px}
 .rod-links a,.rod-links button{color:var(--sobre-marinho);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -312,7 +354,7 @@ main>#simulador:first-child{padding-top:clamp(56px,8vw,104px)!important}
 .cli-parc p{color:#E3EBFD;font-size:.95rem;margin-top:4px}
 .cli-parc p a{color:#fff;font-weight:600}
 @media(max-width:1000px){.clientes{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.clientes{grid-template-columns:1fr}.clientes>div{padding:24px 22px}}
+@media(max-width:520px){.clientes>div{padding:20px 16px}.cli-logo{height:64px;margin-bottom:4px}.cli-logo img{max-height:50px}.clientes .cli strong{font-size:1.02rem}}
 
 /* contato */
 .contato{position:relative;overflow:hidden;background:var(--marinho);color:#fff}
@@ -566,6 +608,40 @@ a.rt:hover{color:var(--azul-escuro)}
     </ol>
   </div>
 </section>
+
+<section class="faixa nevoa" id="etapas">
+  <div class="wrap">
+    <div class="cab">
+      <div class="rotulo"><span class="hachura"></span>Step by step</div>
+      <h2>How each step works</h2>
+    </div>
+    <div class="etapas">
+      <article class="etapa"><figure class="etapa-img"><img width="1600" height="1066" src="../../img/hero.jpg" alt="Piping and valves at an industrial plant" loading="lazy" decoding="async"><b>01</b></figure><div><small>Step 01</small><h3>3D Scanning and Reality Capture</h3><p>Field survey with the FARO Scanner. At each position, the scanner emits the laser beam, sweeps the space from top to bottom and rotates 360°, also capturing hard-to-reach or hazardous areas without exposing technicians to risk.</p><ul class="chips"><li>FARO Scanner</li><li>Platforms, plants and pipe shops</li></ul></div></article>
+      <article class="etapa"><figure class="etapa-img"><img width="829" height="634" src="../../img/nuvem-planta.jpg" alt="Point cloud of an industrial plant" loading="lazy" decoding="async"><b>02</b></figure><div><small>Step 02</small><h3>Point Cloud Processing and Scan Registration</h3><p>The scans captured at each scanner position are processed and joined into a single point cloud: millions of points with X, Y and Z coordinates that reproduce the facility exactly as it is, the “as built”.</p><ul class="chips"><li>RCP point cloud</li><li>As-built Digital Twin</li></ul></div></article>
+      <article class="etapa"><figure class="etapa-img"><img width="747" height="571" src="../../img/revamp-a.jpg" alt="Piping modeled over the point cloud" loading="lazy" decoding="async"><b>03</b></figure><div><small>Step 03</small><h3>Orthogonal 3D Assembly</h3><p>Over the point cloud, we model the new piping, supports and steel structures in an orthogonal 3D model, ready for fabrication.</p><ul class="chips"><li>Autodesk Plant 3D</li><li>Autodesk Advance Steel</li></ul></div></article>
+      <article class="etapa"><figure class="etapa-img"><img width="1029" height="534" src="../../img/novo-modelo.jpg" alt="3D model of the new line checked against the point cloud" loading="lazy" decoding="async"><b>04</b></figure><div><small>Step 04</small><h3>Installation Simulation and Clash Detection</h3><p>The new model is checked against everything that already exists in the plant. Clashes are solved on the computer, before fabrication, and when the project requires it, a flexibility analysis guides where the supports go.</p><ul class="chips"><li>Zero clashes</li><li>Flexibility analysis</li></ul><a class="mais" href="../../en/simulator/">See how it works in the simulator →</a></div></article>
+      <article class="etapa"><figure class="etapa-img doc"><img width="1240" height="1754" src="../../img/iso1.jpg" alt="Fabrication isometric" loading="lazy" decoding="async"><b>05</b></figure><div><small>Step 05</small><h3>Extraction of Isometric Drawings, Steel Structure and Detailing for Fabrication</h3><p>With the route validated, the 3D model generates the technical documentation: fabrication isometrics, installation sketches that set the field crew’s work sequence, and structural drawings.</p><ul class="chips"><li>Isometrics</li><li>Spools</li><li>Installation sketches</li><li>Structural drawings</li></ul></div></article>
+      <article class="etapa"><figure class="etapa-img"><img width="1600" height="1200" src="../../img/mc-campo.jpg" alt="Line installed in the field on the same route as the model" loading="lazy" decoding="async"><b>✓</b></figure><div><small>Outcome</small><h3>Fabrication and field installation</h3><p>With the drawings in hand, fabrication and installation follow the model: what was designed over the point cloud fits in the field. The partnership with ALT Railteco takes the project all the way to the fabricated part.</p><ul class="chips"><li>Fabricated spools</li><li>Installation without rework</li></ul><a class="mais" href="../../en/projects/">See projects installed in the field →</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="faixa marinho" id="entregas">
+  <div class="wrap">
+    <div class="cab">
+      <div class="rotulo"><span class="hachura"></span>What you receive</div>
+      <h2>Process deliverables</h2>
+    </div>
+    <div class="entregas">
+      <div class="entrega"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="8" r="1"/><circle cx="11" cy="6" r="1"/><circle cx="16" cy="9" r="1"/><circle cx="8" cy="13" r="1"/><circle cx="13" cy="12" r="1"/><circle cx="18" cy="14" r="1"/><circle cx="6" cy="17" r="1"/><circle cx="11" cy="18" r="1"/><circle cx="16" cy="18" r="1"/></svg><h3>As-built point cloud</h3><p>Millions of points with X, Y and Z coordinates, in RCP format, showing the plant exactly as it is.</p></div>
+      <div class="entrega"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><h3>Orthogonal 3D model</h3><p>Piping, supports and structures modeled over the cloud, in Autodesk Plant 3D and Advance Steel.</p></div>
+      <div class="entrega"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><path d="M9.5 12l1.8 1.8L15 10"/></svg><h3>Clash detection</h3><p>The new design checked against everything that exists, with clashes solved before fabrication.</p></div>
+      <div class="entrega"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c4 0 4-10 9-10s5 10 9 10"/><path d="M3 21h18"/><circle cx="12" cy="7" r="1.5"/></svg><h3>Flexibility analysis</h3><p>When the project requires it, the analysis guides the placement of every support.</p></div>
+      <div class="entrega"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l6-3.5V7l6 3.5L20 8"/><path d="M10 14.5l6 3.5V10.5"/><path d="M4 18v-3M20 8v3"/></svg><h3>Isometrics and spools</h3><p>Fabrication isometrics generated from the validated 3D model.</p></div>
+      <div class="entrega"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3"/></svg><h3>Installation sketches and structures</h3><p>Visual guides for the field crew and steel structure drawings.</p></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="rodape">
@@ -683,7 +759,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
   document.querySelectorAll('.faixa .wrap>*,.offshore .wrap>*,.contato .wrap>*').forEach(el=>{
     if(el.classList.contains('cab'))[...el.children].forEach(c=>{if(c.tagName!=='H2')alvos.add(c)});
     else alvos.add(el)});
-  document.querySelectorAll('.tres>div,.clientes>div,.fluxo li,.passos li,.mosaico img,.galeria figure,.proj-cab,.rt-lado,.rt-num>div,.ilu-scan,.duo>img').forEach(el=>alvos.add(el));
+  document.querySelectorAll('.tres>div,.clientes>div,.fluxo li,.etapa,.entrega,.atua>div,.prova>a,.passos li,.mosaico img,.galeria figure,.proj-cab,.rt-lado,.rt-num>div,.ilu-scan,.duo>img').forEach(el=>alvos.add(el));
   alvos.forEach(el=>{
     if(vis(el)||el.closest('.palavras'))return;
     const pai=el.parentElement;
