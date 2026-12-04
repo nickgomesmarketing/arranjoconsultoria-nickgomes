@@ -22,7 +22,7 @@
 - [Simulador](https://arranjoconsultoria.com.br/simulador/): simulador interativo de escaneamento e interferências.
 - [Processo](https://arranjoconsultoria.com.br/processo/): as 5 etapas, do escaneamento à fabricação.
 - [Projetos](https://arranjoconsultoria.com.br/projetos/): projetos offshore, do modelo 3D à instalação em campo.
-- [Flexibilidade](https://arranjoconsultoria.com.br/flexibilidade/): análise de flexibilidade de tubulações, arranjos flexíveis e juntas de expansão.
+- [Flexibilidade](https://arranjoconsultoria.com.br/flexibilidade/): análise de flexibilidade de tubulação conforme ASME B31.3 e ASME B31.1, dimensionamento de suportes e avaliação estrutural.
 - [Clientes](https://arranjoconsultoria.com.br/clientes/): Trident Energy, STEP Oil & Gas, Avantis e STX Energia.
 - [ALT Railteco](https://arranjoconsultoria.com.br/alt-railteco/): parceria do escaneamento à peça fabricada.
 - [Contato e cotação](https://arranjoconsultoria.com.br/contato/): endereço, e-mail, telefone e formulário de cotação.
