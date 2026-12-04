@@ -344,6 +344,10 @@ main>#simulador:first-child{padding-top:clamp(56px,8vw,104px)!important}
 .flex-caso p{font-size:1.1rem;line-height:1.7;color:var(--tinta)}
 .flex-caso .flex-fecho{font:700 clamp(1.3rem,2.4vw,1.75rem)/1.35 var(--display);text-wrap:balance}
 .entregas.cinco{grid-template-columns:repeat(5,minmax(0,1fr))}
+.flex-modelos{margin-top:clamp(44px,6vw,80px)}
+.flex-modelos h3{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.flex-modelos>p{color:var(--cinza);margin:10px 0 22px;max-width:70ch}
+.galeria.modelos img{object-fit:contain;background:#fff;aspect-ratio:1/1;border:1px solid var(--linha);padding:8px}
 .entregas.cinco h3{font-size:1.08rem;line-height:1.4}
 @media(max-width:1000px){.entregas.cinco{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.entregas.cinco{grid-template-columns:1fr 1fr}}
@@ -629,6 +633,16 @@ a.rt:hover{color:var(--azul-escuro)}
     <div class="etapas">
       <article class="etapa"><figure class="etapa-img doc"><img width="694" height="435" src="../../img/flex-junta.jpg" alt="Piping with an expansion joint; in red, the position of the line after expansion and the displacement arrows" loading="lazy" decoding="async"></figure><div><small>Where we work</small><h3>Sectors served</h3><p>We work on oil and gas, energy, chemical, petrochemical, sanitation and industrial process projects, offering complete flexibility studies, support sizing, structural assessment and technical recommendations for the installation, upgrade or expansion of piping systems.</p><ul class="chips"><li>Oil and gas</li><li>Energy</li><li>Chemical</li><li>Petrochemical</li><li>Sanitation</li><li>Industrial processes</li></ul></div></article>
     </div>
+    <div class="flex-modelos">
+      <h3>Analysis models and supports</h3>
+      <p>In the models, each support point on the line is identified by type: rest, guide or stop (labeled in Portuguese in the images: apoio, guia, trava).</p>
+      <div class="galeria modelos">
+        <figure><button><img width="1166" height="1180" src="../../img/flex-sup1.jpg" alt="Analysis model of a long line with the supports identified: rest, rest and guide, rest, guide and stop" loading="lazy" decoding="async"></button><figcaption>Rest, guide and stop</figcaption></figure>
+        <figure><button><img width="1186" height="1443" src="../../img/flex-sup2.jpg" alt="Detail of the model with a valve and supports of the rest, rest and guide, and rest, guide and stop types" loading="lazy" decoding="async"></button><figcaption>Support detail</figcaption></figure>
+        <figure><button><img width="1168" height="1195" src="../../img/flex-sup3.jpg" alt="Section of the model with rest and guide supports at the changes of direction" loading="lazy" decoding="async"></button><figcaption>Rest and guide</figcaption></figure>
+        <figure><button><img width="742" height="1164" src="../../img/flex-sup4.jpg" alt="Vertical line with guides on the X and Z axes at the Production Deck mezzanine, EL +36.143, and at the Production Deck / Cellar Deck, EL +29.212" loading="lazy" decoding="async"></button><figcaption>Guides by elevation</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -773,7 +787,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
   document.querySelectorAll('.faixa .wrap>*,.offshore .wrap>*,.contato .wrap>*').forEach(el=>{
     if(el.classList.contains('cab'))[...el.children].forEach(c=>{if(c.tagName!=='H2')alvos.add(c)});
     else alvos.add(el)});
-  document.querySelectorAll('.tres>div,.clientes>div,.fluxo li,.etapa,.entrega,.atua>div,.flex-larga,.flex-caso,.prova>a,.passos li,.mosaico img,.galeria figure,.proj-cab,.rt-lado,.rt-num>div,.ilu-scan,.duo>img').forEach(el=>alvos.add(el));
+  document.querySelectorAll('.tres>div,.clientes>div,.fluxo li,.etapa,.entrega,.atua>div,.flex-larga,.flex-caso,.flex-modelos>h3,.prova>a,.passos li,.mosaico img,.galeria figure,.proj-cab,.rt-lado,.rt-num>div,.ilu-scan,.duo>img').forEach(el=>alvos.add(el));
   alvos.forEach(el=>{
     if(vis(el)||el.closest('.palavras'))return;
     const pai=el.parentElement;

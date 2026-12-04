@@ -344,6 +344,10 @@ main>#simulador:first-child{padding-top:clamp(56px,8vw,104px)!important}
 .flex-caso p{font-size:1.1rem;line-height:1.7;color:var(--tinta)}
 .flex-caso .flex-fecho{font:700 clamp(1.3rem,2.4vw,1.75rem)/1.35 var(--display);text-wrap:balance}
 .entregas.cinco{grid-template-columns:repeat(5,minmax(0,1fr))}
+.flex-modelos{margin-top:clamp(44px,6vw,80px)}
+.flex-modelos h3{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.flex-modelos>p{color:var(--cinza);margin:10px 0 22px;max-width:70ch}
+.galeria.modelos img{object-fit:contain;background:#fff;aspect-ratio:1/1;border:1px solid var(--linha);padding:8px}
 .entregas.cinco h3{font-size:1.08rem;line-height:1.4}
 @media(max-width:1000px){.entregas.cinco{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.entregas.cinco{grid-template-columns:1fr 1fr}}
@@ -629,6 +633,16 @@ a.rt:hover{color:var(--azul-escuro)}
     <div class="etapas">
       <article class="etapa"><figure class="etapa-img doc"><img width="694" height="435" src="../img/flex-junta.jpg" alt="Tubulação com junta de expansão; em vermelho, a posição da linha depois da dilatação e as setas de deslocamento" loading="lazy" decoding="async"></figure><div><small>Onde atuamos</small><h3>Setores atendidos</h3><p>Atuamos em projetos de óleo e gás, energia, química, petroquímica, saneamento e processos industriais, oferecendo estudos completos de flexibilidade, dimensionamento de suportes, avaliação estrutural e recomendações técnicas para implantação, adequação ou expansão de sistemas de tubulação.</p><ul class="chips"><li>Óleo e gás</li><li>Energia</li><li>Química</li><li>Petroquímica</li><li>Saneamento</li><li>Processos industriais</li></ul></div></article>
     </div>
+    <div class="flex-modelos">
+      <h3>Modelos de análise e suportação</h3>
+      <p>Nos modelos, cada ponto de suporte da linha é identificado pelo tipo: apoio, guia ou trava.</p>
+      <div class="galeria modelos">
+        <figure><button><img width="1166" height="1180" src="../img/flex-sup1.jpg" alt="Modelo de análise de uma linha longa com os suportes identificados: apoio, apoio e guia, apoio, guia e trava" loading="lazy" decoding="async"></button><figcaption>Apoio, guia e trava</figcaption></figure>
+        <figure><button><img width="1186" height="1443" src="../img/flex-sup2.jpg" alt="Detalhe do modelo com válvula e suportes do tipo apoio, apoio e guia, e apoio, guia e trava" loading="lazy" decoding="async"></button><figcaption>Detalhe dos suportes</figcaption></figure>
+        <figure><button><img width="1168" height="1195" src="../img/flex-sup3.jpg" alt="Trecho do modelo com suportes do tipo apoio e guia nas mudanças de direção" loading="lazy" decoding="async"></button><figcaption>Apoio e guia</figcaption></figure>
+        <figure><button><img width="742" height="1164" src="../img/flex-sup4.jpg" alt="Linha vertical com guias nos eixos X e Z no Mezzanino Production Deck, EL +36.143, e no Production Deck / Cellar Deck, EL +29.212" loading="lazy" decoding="async"></button><figcaption>Guias por elevação</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -773,7 +787,7 @@ $('#zoom').addEventListener('click',e=>{if(e.target===$('#zoom'))$('#zoom').clos
   document.querySelectorAll('.faixa .wrap>*,.offshore .wrap>*,.contato .wrap>*').forEach(el=>{
     if(el.classList.contains('cab'))[...el.children].forEach(c=>{if(c.tagName!=='H2')alvos.add(c)});
     else alvos.add(el)});
-  document.querySelectorAll('.tres>div,.clientes>div,.fluxo li,.etapa,.entrega,.atua>div,.flex-larga,.flex-caso,.prova>a,.passos li,.mosaico img,.galeria figure,.proj-cab,.rt-lado,.rt-num>div,.ilu-scan,.duo>img').forEach(el=>alvos.add(el));
+  document.querySelectorAll('.tres>div,.clientes>div,.fluxo li,.etapa,.entrega,.atua>div,.flex-larga,.flex-caso,.flex-modelos>h3,.prova>a,.passos li,.mosaico img,.galeria figure,.proj-cab,.rt-lado,.rt-num>div,.ilu-scan,.duo>img').forEach(el=>alvos.add(el));
   alvos.forEach(el=>{
     if(vis(el)||el.closest('.palavras'))return;
     const pai=el.parentElement;
