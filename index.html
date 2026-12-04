@@ -444,7 +444,8 @@ main>section::before{content:"";position:absolute;left:0;top:0;height:2px;width:
 main>section.varrida::before{animation:varreSecao 1.4s var(--varre) both}
 @keyframes varreSecao{0%{width:0;opacity:1}70%{opacity:1}100%{width:100%;opacity:0}}
 /* marcador ativo: hachura em movimento */
-.rotulo .hachura{transition:filter .4s,transform .4s;background-size:16px 14px}
+.rotulo .hachura{transition:filter .4s,transform .4s;background-size:16px 14px;animation:hach .6s linear infinite}
+@media(prefers-reduced-motion:reduce){.rotulo .hachura{animation:none}}
 .rotulo.ativo .hachura{animation:hach .6s linear infinite;filter:drop-shadow(0 0 6px rgba(41,216,15,.8));transform:scaleX(1.12);transform-origin:left}
 @keyframes hach{to{background-position:16px 0}}
 /* parallax das fotos de fundo */
