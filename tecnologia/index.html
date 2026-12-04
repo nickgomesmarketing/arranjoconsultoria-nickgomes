@@ -347,7 +347,8 @@ main>#simulador:first-child{padding-top:clamp(56px,8vw,104px)!important}
 .rod-parc span{color:var(--sobre-marinho-2);font-size:.9rem}
 .rod-parc:hover{border-color:var(--verde);background:rgba(41,216,15,.06)}
 .rod-base{border-top:1px solid rgba(159,176,214,.16);font-size:.84rem}
-.rod-base .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-block:18px 92px}
+.rod-base .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:flex-start;align-items:center;padding-block:18px;padding-right:240px}
+@media(max-width:760px){.rod-base .wrap{padding-right:max(20px,env(safe-area-inset-right,0px));padding-bottom:84px}}
 @media(max-width:900px){.rod-grade{grid-template-columns:1fr 1fr}.rod-marca{grid-column:1/-1}}
 @media(max-width:600px){.rod-grade{grid-template-columns:1fr;gap:36px}}
 
@@ -567,20 +568,6 @@ a.rt:hover{color:var(--azul-escuro)}
       <img width="879" height="578" src="../img/tec-b.jpg" alt="Modelo 3D de linhas de tubulação codificadas por cor" loading="lazy" decoding="async">
       <img width="1071" height="486" src="../img/tec-a.jpg" alt="Nuvens de pontos coloridas de uma instalação" loading="lazy" decoding="async">
       <img width="571" height="560" src="../img/nuvem-a.jpg" alt="Vista superior de uma nuvem de pontos" loading="lazy" decoding="async" style="aspect-ratio:16/9;object-fit:cover">
-    </div>
-  </div>
-</section>
-
-<section class="cta-faixa" id="cta">
-  <div class="wrap">
-    <div>
-      <div class="rotulo"><span class="hachura"></span>Próximo passo</div>
-      <h2>A confiabilidade que seu projeto exige.</h2>
-      <p>Conte o que você precisa e a equipe da Arranjo prepara a sua cotação.</p>
-    </div>
-    <div class="acoes">
-      <a class="btn verde" href="../contato/#cotacao">Solicitar cotação</a>
-      <a class="btn vazado claro" href="../contato/">Falar com a equipe</a>
     </div>
   </div>
 </section>

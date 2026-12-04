@@ -347,7 +347,8 @@ main>#simulador:first-child{padding-top:clamp(56px,8vw,104px)!important}
 .rod-parc span{color:var(--sobre-marinho-2);font-size:.9rem}
 .rod-parc:hover{border-color:var(--verde);background:rgba(41,216,15,.06)}
 .rod-base{border-top:1px solid rgba(159,176,214,.16);font-size:.84rem}
-.rod-base .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-block:18px 92px}
+.rod-base .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:flex-start;align-items:center;padding-block:18px;padding-right:240px}
+@media(max-width:760px){.rod-base .wrap{padding-right:max(20px,env(safe-area-inset-right,0px));padding-bottom:84px}}
 @media(max-width:900px){.rod-grade{grid-template-columns:1fr 1fr}.rod-marca{grid-column:1/-1}}
 @media(max-width:600px){.rod-grade{grid-template-columns:1fr;gap:36px}}
 
@@ -571,20 +572,6 @@ a.rt:hover{color:var(--azul-escuro)}
       <div class="painel" id="painel"></div>
     </div>
     <p class="nota" style="margin-top:14px;max-width:none">Educational demo with a fictional, simplified scene. A real scan generates millions of points, and the design is developed in engineering software.</p>
-  </div>
-</section>
-
-<section class="cta-faixa" id="cta">
-  <div class="wrap">
-    <div>
-      <div class="rotulo"><span class="hachura"></span>Next step</div>
-      <h2>The reliability your project demands.</h2>
-      <p>Tell us what you need and the Arranjo team will prepare your quote.</p>
-    </div>
-    <div class="acoes">
-      <a class="btn verde" href="../../en/contact/#cotacao">Request a quote</a>
-      <a class="btn vazado claro" href="../../en/contact/">Talk to the team</a>
-    </div>
   </div>
 </section>
 </main>
